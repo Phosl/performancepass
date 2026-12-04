@@ -2,13 +2,14 @@
 /**
  * Plugin Name: Performance Pass
  * Description: Contenuti ACF, membri WordPress e accesso tramite email per il frontend Performance Pass.
- * Version: 0.1.0
+ * Version: 0.2.0
  * Requires PHP: 7.4
  */
 defined('ABSPATH') || exit;
 require_once __DIR__ . '/content.php';
 require_once __DIR__ . '/membership.php';
 require_once __DIR__ . '/auth.php';
+if (is_admin()) { require_once __DIR__ . '/admin.php'; }
 
 // WordPress serves the editor and API; the public experience lives on the frontend.
 add_action('template_redirect', function () {

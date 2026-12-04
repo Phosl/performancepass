@@ -14,6 +14,10 @@ Il frontend usa WordPress come unica fonte di contenuti e membri. Non usa più i
 
 ## Gestione editoriale
 
+Aprire **Performance Pass → Panoramica** per accedere ai quattro cataloghi, ai membri e alle richieste Azzurro. La panoramica mostra pubblicati e bozze; gli elenchi video permettono di combinare tipo (video/lezione) e accesso (pubblico/membri). Nei vantaggi sono visibili partner, disponibilità e scadenza. La gestione utenti distingue Pass attivi, sospesi, scaduti ed email da verificare, con filtro separato sulle richieste Azzurro.
+
+Le istruzioni e la disposizione dei campi ACF sono adattate al momento del rendering: chiavi, valori e gruppi salvati rimangono modificabili dal pannello ACF. Nei corsi la selezione delle lezioni indica tipo e accesso accanto al titolo.
+
 | Menu | Dati gestiti |
 | --- | --- |
 | Video | Video o lezione, titolo, descrizione pubblica, durata, livello, accesso pubblico/membro, copertina, alt, discipline, obiettivi, tag, accento, testo della lezione |
@@ -70,21 +74,24 @@ npm run lint
 npm run typecheck
 node --import tsx --test tests/*.test.ts
 node tests/wordpress.integration.mjs
+/Applications/MAMP/bin/php/php8.2.0/bin/php wordpress/tools/test-admin.php /Users/filippodegennaro/siti/performancepassadmin
 npm run build
 ```
 
 Il test di integrazione richiede MAMP, `.env.local` e frontend su localhost:3017. Crea fixture con un prefisso univoco e le rimuove al termine; non invia email. Copre autorizzazione, CSRF, verifica email, browser errato, replay, scadenze, cookie falsi, isolamento utenti, favoriti, dati aggiornabili, logout, limiti email e stato dei membri.
 
+Il test admin richiede WordPress locale e ACF attivi. Copre i filtri combinati, scadenze nei due formati ACF/ISO, permessi, rendering reale dei campi ACF e disponibilità dei vantaggi. Usa fixture locali temporanee e le rimuove al termine.
+
 ## Produzione e attività ancora aperte
 
-- Pubblicati WordPress 7.1.5 su PHP 8.3.37, ACF Pro 6.7.0.2 già fornito dall’utente e plugin Performance Pass. Nessuna licenza acquistata; Pro è mantenuto su richiesta esplicita.
+- Pubblicati WordPress 7.1.5 su PHP 8.3.37 e plugin Performance Pass 0.2.0. Dopo l’attivazione della licenza da parte dell’utente, ACF Pro è stato aggiornato a 6.8.12 e Classic Editor a 1.7.0. Nessuna licenza acquistata.
 - `PP_LOCAL_MAILBOX=false`, ambiente production, URL HTTPS, nuove chiavi e cookie `__Host-` Secure/HttpOnly. La chiave privata è nelle variabili server Vercel e nel solo `wp-config.php` remoto.
 - I limiti per IP usano esclusivamente `x-vercel-forwarded-for` validato, nel runtime Vercel; gli header arbitrari fuori da Vercel non sono attendibili.
 - Copiati solo catalogo e campi. Nessun utente, sessione, token o email locali migrati.
 - Il database contiene l’amministratore reale indicato dall’utente. Le credenziali sono in un file locale privato fuori dal repository; non riportarle nella documentazione pubblica.
 - Script temporanei e archivio di distribuzione rimossi. Configurazione originale conservata privatamente per ripristino.
 - **Email:** richiesta e accettazione da WordPress funzionano; arrivo nella casella e accesso online completo non ancora verificati. Richiesta all’utente la casella SMTP mittente. Non presentare il collaudo locale come prova di consegna pubblica.
-- Verificare/attivare la licenza ACF Pro dell’utente per gli aggiornamenti della copia fornita.
+- Licenza ACF Pro verificata attiva nel pannello online.
 - Restano da inserire filmati reali con playback privato, partner e vantaggi approvati. Nessuna offerta inventata. La versione pubblica conserva l’etichetta dimostrativa e non attiva pagamenti.
 - Completare l’informativa del servizio con i dati del titolare e le condizioni definitive; la pagina attuale descrive il funzionamento della demo, senza inventare identità o contatti legali.
 

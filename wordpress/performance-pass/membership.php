@@ -80,13 +80,6 @@ add_action('admin_init', function () {
         exit;
     }
 });
-add_filter('manage_users_columns', function ($columns) { $columns['pp_number'] = 'Performance Pass'; $columns['pp_state'] = 'Stato Pass'; return $columns; });
-add_filter('manage_users_custom_column', function ($value, $column, $id) {
-    if ($column === 'pp_number') { return esc_html(get_user_meta($id, 'pp_member_number', true)); }
-    if ($column === 'pp_state' && get_user_meta($id, 'pp_member_number', true)) { return pp_member_active($id) ? 'Attivo' : 'Non attivo'; }
-    return $value;
-}, 10, 3);
-
 // Staff-created members also receive a stable number, without claiming verified email.
 function pp_initialize_member($id) {
     $user = get_user_by('id', $id);

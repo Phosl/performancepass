@@ -4,7 +4,7 @@ function pp_register_content() {
     foreach (['pp_video' => ['Video', 'Video', 'video-alt3'], 'pp_course' => ['Corsi', 'Corso', 'welcome-learn-more'], 'pp_partner' => ['Partner', 'Partner', 'store'], 'pp_benefit' => ['Vantaggi', 'Vantaggio', 'tickets-alt']] as $type => $labels) {
         register_post_type($type, [
             'labels' => ['name' => $labels[0], 'singular_name' => $labels[1], 'add_new_item' => 'Aggiungi ' . strtolower($labels[1]), 'edit_item' => 'Modifica ' . strtolower($labels[1])],
-            'public' => false, 'show_ui' => true, 'show_in_menu' => true, 'show_in_rest' => false,
+            'public' => false, 'show_ui' => true, 'show_in_menu' => 'performance-pass', 'show_in_rest' => false,
             'supports' => ['title', 'excerpt'], 'menu_icon' => 'dashicons-' . $labels[2],
             'capability_type' => 'post', 'map_meta_cap' => true, 'rewrite' => false,
         ]);

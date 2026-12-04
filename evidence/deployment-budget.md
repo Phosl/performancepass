@@ -10,3 +10,5 @@
 - Le riserve sono limiti operativi preventivi, non ricevute né blocchi di fatturazione del fornitore.
 
 Aggiornamento: prima build completata in 44 secondi secondo il log; tariffazione finale non ancora riconciliata. Riserva aggiuntiva di 1,50 EUR per la build automatica Git successiva all’allineamento del branch principale con il sorgente pubblicato. Riserve conservative totali: 4 EUR, incluse verifiche HTTP; nessuna terza build prevista.
+
+Ottimizzazione del backend: effettuata sul contratto Aruba e con la licenza ACF Pro già attivata dall’utente. Nessun acquisto e nessuna nuova build Vercel. Verifiche HTTP limitate comprese nella riserva precedente. Modello locale non disponibile sui servizi controllati; nessuna ulteriore delega ospitata a consumo. Totale delle riserve invariato a 4 EUR; costo effettivo del modello ospitante non osservabile.
