@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: ["/", "/contenuti", "/partner"],
-      disallow: ["/dashboard", "/onboarding", "/profilo", "/iscriviti", "/il-mio-pass"],
+      disallow: ["/dashboard", "/onboarding", "/profilo", "/iscriviti", "/il-mio-pass", "/accedi", "/verifica-email", "/api/"],
     },
     sitemap: absoluteUrl("/sitemap.xml"),
     host: siteConfig.url.origin,

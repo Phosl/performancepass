@@ -1,0 +1,165 @@
+{
+  "key": "group_pp_video",
+  "title": "Video Lezione",
+  "description": "Descrizione pubblica tramite excerpt standard del post.",
+  "show_in_rest": 0,
+  "active": true,
+  "hide_on_screen": [],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "pp_video"
+      }
+    ]
+  ],
+  "fields": [
+    {
+      "key": "field_pp_kind",
+      "label": "Tipo di contenuto",
+      "name": "pp_kind",
+      "type": "select",
+      "choices": {
+        "video": "Video nel catalogo",
+        "lesson": "Lezione di un corso"
+      },
+      "default_value": "video"
+    },
+    {
+      "key": "field_pp_eyebrow",
+      "label": "Etichetta di intestazione",
+      "name": "pp_eyebrow",
+      "type": "text",
+      "instructions": "Testo breve sopra il titolo della lezione.",
+      "required": 0,
+      "default_value": ""
+    },
+    {
+      "key": "field_pp_duration",
+      "label": "Durata (minuti)",
+      "name": "pp_duration",
+      "type": "number",
+      "instructions": "Durata della lezione in minuti.",
+      "required": 0,
+      "default_value": "",
+      "min": 0
+    },
+    {
+      "key": "field_pp_level",
+      "label": "Livello",
+      "name": "pp_level",
+      "type": "select",
+      "instructions": "Livello tecnico della lezione.",
+      "required": 0,
+      "default_value": "Principiante",
+      "choices": {
+        "Principiante": "Principiante",
+        "Intermedio": "Intermedio",
+        "Avanzato": "Avanzato"
+      }
+    },
+    {
+      "key": "field_pp_access",
+      "label": "Accesso",
+      "name": "pp_access",
+      "type": "select",
+      "instructions": "Determina se la lezione è pubblica o riservata ai membri.",
+      "required": 1,
+      "default_value": "member",
+      "choices": {
+        "preview": "Pubblico",
+        "member": "Riservato ai membri"
+      }
+    },
+    {
+      "key": "field_pp_image",
+      "label": "Immagine di copertina",
+      "name": "pp_image",
+      "type": "image",
+      "instructions": "Immagine della lezione.",
+      "required": 0,
+      "return_format": "id",
+      "preview_size": "medium"
+    },
+    {
+      "key": "field_pp_image_alt",
+      "label": "Testo alternativo immagine",
+      "name": "pp_image_alt",
+      "type": "text",
+      "instructions": "Descrizione alternativa per l'accessibilità.",
+      "required": 0,
+      "default_value": ""
+    },
+    {
+      "key": "field_pp_disciplines",
+      "label": "Discipline",
+      "name": "pp_disciplines",
+      "type": "checkbox",
+      "instructions": "Seleziona una o più discipline.",
+      "required": 0,
+      "default_value": [],
+      "choices": {
+        "Velocità": "Velocità",
+        "Mezzofondo e fondo": "Mezzofondo e fondo",
+        "Ostacoli": "Ostacoli",
+        "Salti": "Salti",
+        "Lanci": "Lanci",
+        "Marcia": "Marcia",
+        "Prove multiple": "Prove multiple"
+      }
+    },
+    {
+      "key": "field_pp_goals",
+      "label": "Obiettivi",
+      "name": "pp_goals",
+      "type": "checkbox",
+      "instructions": "Seleziona gli obiettivi didattici della lezione.",
+      "required": 0,
+      "default_value": [],
+      "choices": {
+        "Tecnica": "Tecnica",
+        "Velocità": "Velocità",
+        "Resistenza": "Resistenza",
+        "Forza esplosiva": "Forza esplosiva",
+        "Preparazione gara": "Preparazione gara"
+      }
+    },
+    {
+      "key": "field_pp_tags",
+      "label": "Tag",
+      "name": "pp_tags",
+      "type": "textarea",
+      "instructions": "Un tag per riga",
+      "required": 0,
+      "default_value": "",
+      "new_lines": ""
+    },
+    {
+      "key": "field_pp_accent",
+      "label": "Colore di accento",
+      "name": "pp_accent",
+      "type": "select",
+      "instructions": "Colore usato per evidenziare la lezione.",
+      "required": 0,
+      "default_value": "blue",
+      "choices": {
+        "lime": "Lime",
+        "orange": "Arancio",
+        "blue": "Blu",
+        "violet": "Viola",
+        "sand": "Sabbia"
+      }
+    },
+    {
+      "key": "field_pp_member_text",
+      "label": "Contenuto della lezione (protetto dal server)",
+      "name": "pp_member_text",
+      "type": "textarea",
+      "instructions": "Il testo è pubblico solo per i video con accesso Pubblico; negli altri casi è riservato ai membri attivi.",
+      "required": 0,
+      "default_value": "",
+      "new_lines": ""
+    }
+  ]
+}

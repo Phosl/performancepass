@@ -78,3 +78,5 @@
   .partnerGrid { grid-template-columns: 1fr; }
   .partnerCard { min-height: 280px; }
 }
+.redeemButton { margin-top: 1rem; padding: .8rem 1rem; background: var(--accent); color: var(--ink); border: 0; border-radius: 999px; cursor: pointer; font-weight: 700; }
+.redeemButton:disabled { opacity: .6; cursor: wait; }

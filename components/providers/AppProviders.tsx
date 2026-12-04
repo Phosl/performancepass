@@ -1,7 +1,7 @@
 "use client";
-
 import { MemberProvider } from "@/context/MemberContext";
-
-export function AppProviders({ children }: { children: React.ReactNode }) {
-  return <MemberProvider>{children}</MemberProvider>;
+import { CatalogProvider } from "@/context/CatalogContext";
+import type { Catalog } from "@/lib/types";
+export function AppProviders({ children, catalog }: { children: React.ReactNode; catalog: Catalog }) {
+  return <CatalogProvider catalog={catalog}><MemberProvider>{children}</MemberProvider></CatalogProvider>;
 }

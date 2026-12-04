@@ -1,0 +1,79 @@
+{
+  "key": "group_pp_course",
+  "title": "Corso",
+  "description": "",
+  "show_in_rest": 0,
+  "active": true,
+  "hide_on_screen": [],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "pp_course"
+      }
+    ]
+  ],
+  "fields": [
+    {
+      "key": "field_pp_subtitle",
+      "label": "Sottotitolo",
+      "name": "pp_subtitle",
+      "type": "text",
+      "instructions": "Sottotitolo del corso.",
+      "required": 0,
+      "default_value": ""
+    },
+    {
+      "key": "field_pp_category",
+      "label": "Categoria",
+      "name": "pp_category",
+      "type": "text",
+      "instructions": "Categoria editoriale del corso.",
+      "required": 0,
+      "default_value": ""
+    },
+    {
+      "key": "field_pp_course_level",
+      "label": "Livello",
+      "name": "pp_course_level",
+      "type": "select",
+      "instructions": "Livello del corso.",
+      "required": 0,
+      "default_value": "Principiante",
+      "choices": {
+        "Principiante": "Principiante",
+        "Intermedio": "Intermedio",
+        "Avanzato": "Avanzato"
+      }
+    },
+    {
+      "key": "field_pp_course_image",
+      "label": "Immagine del corso",
+      "name": "pp_course_image",
+      "type": "image",
+      "instructions": "Immagine di copertina del corso.",
+      "required": 0,
+      "return_format": "id",
+      "preview_size": "medium"
+    },
+    {
+      "key": "field_pp_course_lessons",
+      "label": "Lezioni del corso",
+      "name": "pp_course_lessons",
+      "type": "relationship",
+      "instructions": "Ordine delle lezioni; l’accesso è definito sul video collegato",
+      "required": 0,
+      "post_type": [
+        "pp_video"
+      ],
+      "taxonomy": [],
+      "filters": [
+        "search"
+      ],
+      "return_format": "id",
+      "min": 0,
+      "max": 0
+    }
+  ]
+}

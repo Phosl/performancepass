@@ -79,3 +79,12 @@
   .visitorBanner, .emptyFavorites, .resetRow { align-items: stretch; flex-direction: column; }
   .visitorBanner > div, .emptyFavorites p, .resetRow p { margin-right: 0; }
 }
+.sentState { margin-top: 1.4rem; line-height: 1.6; font-size: .88rem; }
+.localNotice { margin-top: 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: 12px; color: var(--muted); font-size: .75rem; }
+.authSwitch { margin-top: 1.3rem; text-align: center; font-size: .8rem; text-decoration: underline; text-underline-offset: .2em; }
+.loading { gap: 1rem; padding-block: 4rem; }
+.loading h1 { font-size: clamp(2rem, 6vw, 3.5rem); }
+.statusPanel dd { overflow-wrap: anywhere; min-width: 0; }
+
+.signupPage > * { min-width: 0; }
+@media (max-width: 680px) { .submitButton { padding: .8rem 1rem; } }

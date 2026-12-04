@@ -23,7 +23,7 @@ const footerGroups = [
     title: "Informazioni",
     links: [
       { href: "/privacy", label: "Privacy" },
-      { href: "/termini", label: "Termini della demo" },
+      { href: "/termini", label: "Condizioni d’uso" },
     ],
   },
 ] as const;
@@ -49,7 +49,7 @@ export function SiteFooter() {
               <BrandLockup className={styles.footerLockup} />
             </TransitionLink>
             <p>La membership di Atletica TV. Contenuti formativi riservati e vantaggi per chi vive l’atletica.</p>
-            <div className={styles.brandStatus}><i /><span>Esperienza dimostrativa locale</span></div>
+            <div className={styles.brandStatus}><i /><span>Versione dimostrativa</span></div>
           </div>
 
           <nav className={styles.linkColumns} aria-label="Navigazione nel footer">
@@ -76,7 +76,7 @@ export function SiteFooter() {
 
         <div className={styles.footerBottom}>
           <span>© {new Date().getFullYear()} Performance Pass</span>
-          <span>Demo locale: nessun account o pagamento reale.</span>
+          <span>Versione dimostrativa · nessun pagamento attivo.</span>
           <a href="https://www.atletica.tv/">Atletica TV <ArrowUpRight size={14} aria-hidden="true" /></a>
         </div>
       </div>

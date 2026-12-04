@@ -1,0 +1,7 @@
+.env*
+!.env.example
+wordpress
+evidence
+tests
+*.md
+.git

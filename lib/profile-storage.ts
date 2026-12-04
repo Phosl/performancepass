@@ -1,3 +1,4 @@
+// Legacy demo utilities, retained for migration reference only. They are never used for authentication.
 import type {
   AzzurroRequestStatus,
   DemoMemberNumber,

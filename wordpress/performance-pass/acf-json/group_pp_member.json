@@ -1,0 +1,77 @@
+{
+  "key": "group_pp_member",
+  "title": "Profilo membro",
+  "description": "I membri sono modificabili solo dall'amministratore: gestione tramite plugin.",
+  "show_in_rest": 0,
+  "active": true,
+  "hide_on_screen": [],
+  "location": [
+    [
+      {
+        "param": "user_role",
+        "operator": "==",
+        "value": "pp_member"
+      }
+    ]
+  ],
+  "fields": [
+    {
+      "key": "field_pp_member_number",
+      "label": "Numero di tessera",
+      "name": "pp_member_number",
+      "type": "text",
+      "instructions": "Assegnato dal sistema, non modificabile.",
+      "required": 0,
+      "default_value": "",
+      "readonly": 1
+    },
+    {
+      "key": "field_pp_status",
+      "label": "Stato dell'iscrizione",
+      "name": "pp_status",
+      "type": "select",
+      "instructions": "Stato di validità dell'iscrizione.",
+      "required": 0,
+      "default_value": "suspended",
+      "choices": {
+        "active": "Attivo",
+        "suspended": "Sospeso"
+      }
+    },
+    {
+      "key": "field_pp_expires_on",
+      "label": "Scadenza iscrizione",
+      "name": "pp_expires_on",
+      "type": "date_picker",
+      "instructions": "Data di scadenza dell'iscrizione.",
+      "required": 0,
+      "return_format": "Y-m-d",
+      "display_format": "d/m/Y"
+    },
+    {
+      "key": "field_pp_email_verified_at",
+      "label": "Email verificata il",
+      "name": "pp_email_verified_at",
+      "type": "text",
+      "instructions": "Valorizzato automaticamente dal sistema.",
+      "required": 0,
+      "default_value": "",
+      "readonly": 1
+    },
+    {
+      "key": "field_pp_azzurro_status",
+      "label": "Stato richiesta Azzurro",
+      "name": "pp_azzurro_status",
+      "type": "select",
+      "instructions": "La verifica Azzurro è separata dall’attivazione del Pass.",
+      "required": 0,
+      "default_value": "not-requested",
+      "choices": {
+        "not-requested": "Nessuna richiesta",
+        "pending": "In attesa",
+        "approved": "Approvato",
+        "rejected": "Non approvato"
+      }
+    }
+  ]
+}

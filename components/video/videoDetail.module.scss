@@ -16,3 +16,6 @@
 .details aside { height: fit-content; display: flex; align-items: flex-start; gap: .7rem; padding: 1rem; border: 1px solid var(--line); border-radius: 16px; background: white; }
 .details aside > div { display: grid; gap: .25rem; font-size: .74rem; }.details aside span { color: var(--muted); line-height: 1.4; }
 @media (max-width: 700px) { .player { min-height: 82vw; border-radius: 21px; }.availabilityPanel { padding: 4rem 1.2rem 1.5rem; }.details { grid-template-columns: 1fr; gap: 1.5rem; padding-inline: 0; } }
+.lessonText { margin-block: 2rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 18px; }
+.lessonText h2 { font-size: 1.2rem; }
+.lessonText p { white-space: pre-wrap; line-height: 1.7; margin-top: .8rem; }

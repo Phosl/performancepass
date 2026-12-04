@@ -1,0 +1,48 @@
+{
+  "key": "group_pp_partner",
+  "title": "Partner",
+  "description": "",
+  "show_in_rest": 0,
+  "active": true,
+  "hide_on_screen": [],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "pp_partner"
+      }
+    ]
+  ],
+  "fields": [
+    {
+      "key": "field_pp_partner_logo",
+      "label": "Logo del partner",
+      "name": "pp_partner_logo",
+      "type": "image",
+      "instructions": "Logo da mostrare nella pagina del partner.",
+      "required": 0,
+      "return_format": "id",
+      "preview_size": "medium"
+    },
+    {
+      "key": "field_pp_partner_url",
+      "label": "Sito del partner",
+      "name": "pp_partner_url",
+      "type": "url",
+      "instructions": "Indirizzo esterno del partner.",
+      "required": 0,
+      "default_value": ""
+    },
+    {
+      "key": "field_pp_partner_description",
+      "label": "Descrizione",
+      "name": "pp_partner_description",
+      "type": "textarea",
+      "instructions": "Presentazione del partner.",
+      "required": 0,
+      "default_value": "",
+      "new_lines": ""
+    }
+  ]
+}

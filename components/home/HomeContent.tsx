@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowDown, ArrowRight, ArrowUpRight, Broadcast, CheckCircle, IdentificationCard, Play, Storefront } from "@phosphor-icons/react/dist/ssr";
-import { videos } from "@/lib/mock-data";
+import { loadCatalog } from "@/lib/wordpress";
 import { earlyMemberOffer } from "@/lib/site-content";
 import { IntroScreen } from "./IntroScreen";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -11,12 +11,13 @@ import { PhysicalPassShowcase } from "@/components/membership/PhysicalPassShowca
 import styles from "./home.module.scss";
 
 const howItWorks = [
-  ["01", "Attiva il tuo Pass demo", "Inserisci il nome e scopri la tua area membri. L’attivazione è dimostrativa, senza account o pagamento."],
+  ["01", "Attiva il tuo Pass", "Inserisci nome ed email. Conferma il link ricevuto e accedi automaticamente alla tua area membri."],
   ["02", "Entra nei contenuti", "Esplora video, lezioni e percorsi formativi. Salva i preferiti per ritrovarli nel tuo Pass."],
   ["03", "Scopri i vantaggi", "Consulta le opportunità per i membri. Partner, sconti e condizioni compaiono quando sono confermati."],
 ] as const;
 
-export function HomeContent() {
+export async function HomeContent() {
+  const videos = (await loadCatalog()).videos.filter((video) => video.kind !== "lesson");
   return (
     <div className={styles.home}>
       <IntroScreen />
@@ -38,7 +39,7 @@ export function HomeContent() {
               <ButtonLink href="/iscriviti" variant="secondary" arrow>Diventa member</ButtonLink>
               <a href="#membership" className={styles.inlineLink}>Scopri il Pass <ArrowDown size={17} aria-hidden="true" /></a>
             </div>
-            <p className={styles.demoNote}><CheckCircle size={14} aria-hidden="true" /> Demo locale · nessun account o pagamento</p>
+            <p className={styles.demoNote}><CheckCircle size={14} aria-hidden="true" /> Iscrizione con verifica email · nessun pagamento in questa fase</p>
           </div>
           <figure className={styles.heroVisual}>
             <div className={styles.visualKicker}><span>IL TUO PASS. LA TUA COMMUNITY.</span><span>01 / 26</span></div>
@@ -86,7 +87,7 @@ export function HomeContent() {
 
       <Reveal>
         <section className={styles.azzurriSection} aria-labelledby="azzurri-title">
-          <div className={`shell ${styles.azzurriGrid}`}><div><p className={styles.eyebrow}>IL PERCORSO AZZURRI</p><h2 id="azzurri-title">Una passione<br />che veste azzurro.</h2></div><div><p>Fai parte del percorso Azzurri? Puoi segnalarlo durante l’attivazione del Pass. La richiesta demo resta in attesa di verifica e non attribuisce uno stato ufficiale.</p><ButtonLink href="/iscriviti#azzurri" variant="primary" arrow>Scopri la richiesta Azzurro</ButtonLink></div></div>
+          <div className={`shell ${styles.azzurriGrid}`}><div><p className={styles.eyebrow}>IL PERCORSO AZZURRI</p><h2 id="azzurri-title">Una passione<br />che veste azzurro.</h2></div><div><p>Fai parte del percorso Azzurri? Puoi segnalarlo durante l’attivazione del Pass. La richiesta resta in attesa di verifica della redazione e non attribuisce uno stato ufficiale.</p><ButtonLink href="/iscriviti#azzurri" variant="primary" arrow>Scopri la richiesta Azzurro</ButtonLink></div></div>
         </section>
       </Reveal>
 
@@ -97,7 +98,7 @@ export function HomeContent() {
       {earlyMemberOffer && <section className={styles.earlyMember} aria-label="Early Member"><div className="shell"><h2>{earlyMemberOffer.title}</h2><p>{earlyMemberOffer.benefit}</p><span>{earlyMemberOffer.availability}</span></div></section>}
 
       <Reveal>
-        <section className={styles.howSection} aria-labelledby="how-title"><div className="shell"><div className={styles.sectionHeading}><div><p className={styles.eyebrow}>COME FUNZIONA</p><h2 id="how-title">Il primo passo<br />è farne parte.</h2></div><IdentificationCard size={40} aria-hidden="true" /></div><ol className={styles.steps}>{howItWorks.map(([number, title, description]) => <li key={number}><span>{number}</span><h3>{title}</h3><p>{description}</p></li>)}</ol><p className={styles.availability}>Il Pass e i preferiti della demo restano salvati in questo browser.</p></div></section>
+        <section className={styles.howSection} aria-labelledby="how-title"><div className="shell"><div className={styles.sectionHeading}><div><p className={styles.eyebrow}>COME FUNZIONA</p><h2 id="how-title">Il primo passo<br />è farne parte.</h2></div><IdentificationCard size={40} aria-hidden="true" /></div><ol className={styles.steps}>{howItWorks.map(([number, title, description]) => <li key={number}><span>{number}</span><h3>{title}</h3><p>{description}</p></li>)}</ol><p className={styles.availability}>Il Pass e i preferiti sono collegati al tuo account.</p></div></section>
       </Reveal>
     </div>
   );

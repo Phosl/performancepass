@@ -2,8 +2,8 @@ import { MemberPassView } from "@/components/member/MemberPassView";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "Il mio Pass demo",
-  description: "Visualizza la membership demo, il numero locale, la richiesta Azzurro e i contenuti preferiti.",
+  title: "Il mio Pass",
+  description: "Visualizza la membership, il numero membro, la richiesta Azzurro e i contenuti preferiti.",
   path: "/il-mio-pass",
   index: false,
 });

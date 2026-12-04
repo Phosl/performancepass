@@ -11,7 +11,7 @@ export const metadata = createPageMetadata({
 export default function CoursesPage() {
   return (
     <>
-      <header className="shell pageTop"><h1>Formazione da seguire.<br />Con i tuoi tempi.</h1><p>Percorsi brevi dedicati alla cultura tecnica dell’atletica. Alcune lezioni sono anteprime, le altre mostrano dettagli riservati ai membri demo.</p></header>
+      <header className="shell pageTop"><h1>Formazione da seguire.<br />Con i tuoi tempi.</h1><p>Percorsi brevi dedicati alla cultura tecnica dell’atletica. Alcune lezioni sono anteprime, le altre mostrano dettagli riservati ai membri con Pass attivo.</p></header>
       <CoursesCatalog />
     </>
   );

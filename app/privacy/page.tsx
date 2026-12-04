@@ -1,14 +1,9 @@
 import { LegalPage } from "@/components/legal/LegalPage";
-import { createPageMetadata } from "@/lib/seo";
-
-export const metadata = createPageMetadata({ title: "Privacy", description: "Informativa privacy della demo Performance Pass e del profilo membership salvato localmente.", path: "/privacy", index: false });
-
+export const metadata = { title: "Dati e accesso al Pass", robots: { index: false, follow: false } };
 const sections = [
-  { title: "Profilo demo salvato nel browser", content: "Performance Pass usa il LocalStorage v3 del browser per conservare soltanto nome, stato membership simulato, numero membro demo, preferiti e stato locale dell’eventuale richiesta Azzurro. I dati restano sul dispositivo e non creano un account reale." },
-  { title: "Attivazione senza registrazione o pagamento", content: "L’attivazione mostrata nella demo aggiorna esclusivamente il profilo locale. Non invia dati a un server, non crea credenziali, non attiva abbonamenti e non esegue o registra pagamenti." },
-  { title: "Richiesta Azzurro non trasmessa", content: "La selezione relativa allo status Azzurro salva soltanto uno stato dimostrativo nel browser. Nessuna richiesta, prova documentale o informazione viene trasmessa ad Atletica TV o sottoposta a verifica." },
-  { title: "Cookie e servizi esterni", content: "La demo non utilizza cookie pubblicitari, strumenti di profilazione o analytics di terze parti. I contenuti e gli asset mostrati sono ospitati localmente nel progetto." },
-  { title: "Prima di un servizio reale", content: "Autenticazione, database, pagamenti o verifiche richiederanno una nuova informativa, basi giuridiche adeguate, misure di sicurezza, tempi di conservazione e procedure per esercitare i diritti degli interessati." },
+  { title: "Dati dell’account", content: "Nome, email, numero membro, stato del Pass, preferiti ed eventuale richiesta Azzurro vengono salvati nel backend WordPress su Aruba. L’account viene creato dopo la verifica dell’email. L’amministratore può gestirlo dalla sezione Utenti." },
+  { title: "Accesso e cookie tecnici", content: "Un cookie tecnico HttpOnly conserva la sessione per un massimo di 7 giorni. Un secondo cookie collega il link email al browser che lo ha richiesto e scade dopo 20 minuti. Il link è monouso. L’uscita revoca la sessione." },
+  { title: "Email di accesso", content: "L’indirizzo inserito viene utilizzato per inviarti il link di verifica e accesso. Il link è personale, monouso e valido 20 minuti. Non viene attivata automaticamente un’iscrizione a una newsletter." },
+  { title: "Servizi utilizzati", content: "Il frontend è ospitato su Vercel. Il backend WordPress su Aruba conserva i dati dell’account e gestisce gli accessi. Questa pagina descrive il funzionamento della versione dimostrativa; l’informativa completa del servizio è in preparazione." },
 ];
-
-export default function PrivacyPage() { return <LegalPage eyebrow="TRASPARENZA" title="Privacy, senza zone d’ombra." introduction="In questa demo il profilo membership resta nel browser: nessuna registrazione o richiesta viene inviata." sections={sections} />; }
+export default function PrivacyPage() { return <LegalPage eyebrow="DATI E ACCESSO" title="I dati del tuo Pass." introduction="Informazioni sul funzionamento di account, email di accesso e cookie tecnici nella versione dimostrativa." sections={sections} />; }

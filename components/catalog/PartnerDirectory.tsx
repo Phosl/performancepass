@@ -1,26 +1,14 @@
-import { CheckCircle, Storefront } from "@phosphor-icons/react/dist/ssr";
+"use client";
+import Image from "next/image";
+import { Storefront } from "@phosphor-icons/react";
+import { useCatalog } from "@/context/CatalogContext";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import styles from "./catalog.module.scss";
-
 export function PartnerDirectory() {
-  return (
-    <Reveal>
-      <section id="partner-directory" className={styles.partnerSection} aria-labelledby="partner-directory-title">
-        <div className="shell">
-          <SectionHeading
-            eyebrow="Informazioni verificate"
-            title="Partner in fase di approvazione."
-            description="Pubblicheremo solo realtà confermate, con condizioni chiare e riferimenti ufficiali."
-          />
-          <div className={styles.partnerEmpty} role="status">
-            <Storefront size={30} aria-hidden="true" />
-            <h3 id="partner-directory-title">Nessun partner pubblicato al momento</h3>
-            <p>La sezione è pronta, ma non mostra nomi, vantaggi o condizioni finché non sono stati approvati.</p>
-            <span><CheckCircle size={16} weight="fill" aria-hidden="true" /> Nessun codice demo attivo</span>
-          </div>
-        </div>
-      </section>
-    </Reveal>
-  );
+  const { partners } = useCatalog();
+  return <Reveal><section id="partner-directory" className={styles.partnerSection} aria-labelledby="partner-directory-title"><div className="shell">
+    <SectionHeading eyebrow="La community" title="I partner di Performance Pass." description="Realtà selezionate, con riferimenti e condizioni consultabili." />
+    {partners.length ? <div className={styles.opportunityGrid}>{partners.map((p) => <article key={p.id} className={styles.opportunityCard}>{p.logo && <Image unoptimized src={p.logo} width={120} height={70} alt={`Logo ${p.name}`} style={{ objectFit: "contain" }} />}<h3>{p.name}</h3><p>{p.description}</p>{p.url && <a href={p.url} target="_blank" rel="noopener noreferrer">Visita il sito del partner</a>}</article>)}</div> : <div className={styles.partnerEmpty} role="status"><Storefront size={30} aria-hidden="true" /><h3 id="partner-directory-title">Nessun partner pubblicato al momento</h3><p>I partner compariranno qui dopo l’approvazione della redazione.</p></div>}
+  </div></section></Reveal>;
 }

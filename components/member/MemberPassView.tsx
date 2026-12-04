@@ -1,81 +1,46 @@
 "use client";
-
-import { Heart, IdentificationCard, Info, ShieldCheck, Trash } from "@phosphor-icons/react";
+import { useState, type FormEvent } from "react";
+import { Heart, IdentificationCard, Info, ShieldCheck, SignOut } from "@phosphor-icons/react";
 import { useMember } from "@/context/MemberContext";
-import { videos } from "@/lib/mock-data";
+import { useCatalog } from "@/context/CatalogContext";
 import { PhysicalPassShowcase } from "@/components/membership/PhysicalPassShowcase";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { TransitionLink } from "@/components/transitions/TransitionLink";
 import styles from "./member.module.scss";
-
 export function MemberPassView() {
-  const { profile, hydrated, isMember, requestAzzurroVerification, resetProfile } = useMember();
-  const favorites = videos.filter((video) => profile.favorites.includes(video.id));
-
-  function resetDemo() {
-    if (window.confirm("Vuoi azzerare il Pass, la richiesta Azzurro e tutti i preferiti salvati in questo browser?")) resetProfile();
+  const { profile, hydrated, isMember, authenticated, error: sessionError, refresh, requestAzzurroVerification, updateName, logout } = useMember();
+  const { videos } = useCatalog();
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const favorites = videos.filter((v) => profile.favorites.includes(v.id));
+  const azzurroLabel = { "not-requested": "Nessuna richiesta", pending: "In attesa di verifica", approved: "Verifica approvata", rejected: "Richiesta non approvata" }[profile.azzurroRequestStatus];
+  async function perform(action: () => Promise<void>) {
+    setBusy(true); setError(""); setSaved(false);
+    try { await action(); } catch (e) { setError(e instanceof Error ? e.message : "Operazione non riuscita."); }
+    finally { setBusy(false); }
   }
-
-  if (!hydrated) return <div className={`shell ${styles.loading}`} role="status">Caricamento del Pass demo…</div>;
-
-  return (
-    <>
-      <header className={`shell pageTop ${styles.passHeader}`}>
-        <p className={styles.eyebrow}>AREA LOCALE</p>
-        <h1>Il mio Pass.</h1>
-        <p>Stato della membership demo, richiesta Azzurro e preferiti salvati in questo browser.</p>
-      </header>
-
-      {!isMember && (
-        <div className={`shell ${styles.visitorBanner}`}>
-          <IdentificationCard size={28} aria-hidden="true" />
-          <div><strong>Il Pass demo non è ancora attivo</strong><p>Puoi esplorare le anteprime oppure attivarlo localmente in pochi secondi.</p></div>
-          <ButtonLink href="/iscriviti" variant="secondary" arrow>Entra nel club</ButtonLink>
-        </div>
-      )}
-
-      <PhysicalPassShowcase />
-
-      <section className={styles.memberPanels} aria-label="Dettagli del Pass demo">
-        <div className={`shell ${styles.panelGrid}`}>
-          <article className={styles.statusPanel}>
-            <span className={styles.panelIcon}><ShieldCheck size={23} weight="fill" aria-hidden="true" /></span>
-            <p className={styles.panelEyebrow}>STATO MEMBERSHIP</p>
-            <h2>{isMember ? "Membro demo" : "Visitatore"}</h2>
-            <dl>
-              <div><dt>Nome</dt><dd>{profile.name}</dd></div>
-              <div><dt>Numero</dt><dd>{profile.memberNumber ?? "Non assegnato"}</dd></div>
-              <div><dt>Memoria</dt><dd>Solo questo browser</dd></div>
-            </dl>
-            {isMember && <ButtonLink href="/iscriviti" variant="ghost">Modifica il nome</ButtonLink>}
-          </article>
-
-          <article className={styles.azzurroPanel}>
-            <span className={styles.panelIcon}><Info size={23} weight="fill" aria-hidden="true" /></span>
-            <p className={styles.panelEyebrow}>RICHIESTA AZZURRO</p>
-            <h2>{profile.azzurroRequestStatus === "pending" ? "In attesa di verifica — demo locale" : "Nessuna richiesta salvata"}</h2>
-            <p>La richiesta è indipendente dalla membership e non viene trasmessa ad Atletica TV o a terzi.</p>
-            {profile.azzurroRequestStatus !== "pending" && <button type="button" onClick={requestAzzurroVerification}>Salva una richiesta demo</button>}
-          </article>
-        </div>
-
-        <div className={`shell ${styles.favoritesPanel}`}>
-          <div className={styles.favoritesHeading}>
-            <div><p className={styles.panelEyebrow}>PREFERITI</p><h2>Contenuti salvati</h2></div>
-            <Heart size={24} weight={favorites.length ? "fill" : "regular"} aria-hidden="true" />
-          </div>
-          {favorites.length ? (
-            <ul>{favorites.map((video) => <li key={video.id}><div><small>{video.eyebrow}</small><strong>{video.title}</strong></div><TransitionLink href={`/video/${video.slug}`}>Apri</TransitionLink></li>)}</ul>
-          ) : (
-            <div className={styles.emptyFavorites}><p>Non hai ancora salvato contenuti.</p><ButtonLink href="/contenuti" variant="ghost">Esplora il catalogo</ButtonLink></div>
-          )}
-        </div>
-
-        <div className={`shell ${styles.resetRow}`}>
-          <p><Info size={16} aria-hidden="true" /> L’azzeramento riguarda soltanto i dati locali di questa demo.</p>
-          <button type="button" onClick={resetDemo}><Trash size={16} aria-hidden="true" /> Azzera dati demo</button>
-        </div>
-      </section>
-    </>
-  );
+  function saveName(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault(); const name = String(new FormData(e.currentTarget).get("name") ?? "");
+    void perform(async () => { await updateName(name); setSaved(true); });
+  }
+  if (!hydrated) return <div className={`shell ${styles.loading}`} role="status">Caricamento del Pass…</div>;
+  return <>
+    <header className={`shell pageTop ${styles.passHeader}`}><p className={styles.eyebrow}>AREA MEMBRI</p><h1>Il mio Pass.</h1><p>La tua card, i contenuti salvati e la richiesta Azzurro.</p></header>
+    {(sessionError || error) && <div className="shell"><p role="alert" className={styles.error}>{sessionError || error}</p>{sessionError && <button onClick={() => void refresh()}>Riprova il collegamento</button>}</div>}
+    {!authenticated && <div className={`shell ${styles.visitorBanner}`}><IdentificationCard size={28} aria-hidden="true" /><div><strong>Accedi al tuo Pass</strong><p>Conferma l’email per ritrovare card e preferiti.</p></div><ButtonLink href="/accedi" variant="secondary">Accedi</ButtonLink><ButtonLink href="/iscriviti" variant="ghost">Iscriviti</ButtonLink></div>}
+    {authenticated && !isMember && <div className={`shell ${styles.visitorBanner}`} role="status">Il tuo Pass è {profile.membershipState === "suspended" ? "sospeso" : "scaduto"}. I contenuti riservati non sono disponibili: contatta la redazione.</div>}
+    <PhysicalPassShowcase />
+    {authenticated && <section className={styles.memberPanels} aria-label="Dettagli del Pass">
+      <div className={`shell ${styles.panelGrid}`}>
+        <article className={styles.statusPanel}><span className={styles.panelIcon}><ShieldCheck size={23} aria-hidden="true" /></span><p className={styles.panelEyebrow}>STATO MEMBERSHIP</p><h2>{isMember ? "Pass attivo" : "Pass non attivo"}</h2>
+          <dl><div><dt>Nome</dt><dd>{profile.name}</dd></div><div><dt>Numero</dt><dd>{profile.memberNumber}</dd></div><div><dt>Email verificata</dt><dd>{profile.email}</dd></div></dl>
+          <form onSubmit={saveName}><label className={styles.field}><span>Modifica il nome sulla card</span><input key={profile.name} name="name" defaultValue={profile.name} maxLength={64} required autoComplete="name" /></label><button className={styles.submitButton} disabled={busy}>Salva nome</button>{saved && <p role="status">Nome aggiornato.</p>}</form>
+        </article>
+        <article className={styles.azzurroPanel}><span className={styles.panelIcon}><Info size={23} aria-hidden="true" /></span><p className={styles.panelEyebrow}>RICHIESTA AZZURRO</p><h2>{azzurroLabel}</h2><p>La verifica è gestita dalla redazione e resta separata dalla membership.</p>{profile.azzurroRequestStatus === "not-requested" && <button disabled={busy} onClick={() => void perform(requestAzzurroVerification)}>Richiedi la verifica</button>}</article>
+      </div>
+      <div className={`shell ${styles.favoritesPanel}`}><div className={styles.favoritesHeading}><div><p className={styles.panelEyebrow}>PREFERITI</p><h2>Contenuti salvati</h2></div><Heart size={24} aria-hidden="true" /></div>{favorites.length ? <ul>{favorites.map((v) => <li key={v.id}><div><small>{v.eyebrow}</small><strong>{v.title}</strong></div><TransitionLink href={`/video/${v.slug}`}>Apri</TransitionLink></li>)}</ul> : <div className={styles.emptyFavorites}><p>Non hai ancora salvato contenuti.</p><ButtonLink href="/contenuti" variant="ghost">Esplora il catalogo</ButtonLink></div>}</div>
+      <div className={`shell ${styles.resetRow}`}><p>I preferiti resteranno nel tuo account anche dopo l’uscita.</p><button disabled={busy} onClick={() => void perform(logout)}><SignOut size={16} aria-hidden="true" />Esci dal Pass</button></div>
+    </section>}
+  </>;
 }

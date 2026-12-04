@@ -21,6 +21,7 @@ export interface MemberProfileV3 {
 }
 
 export interface TrainingVideo {
+  kind?: "video" | "lesson";
   id: string;
   slug: string;
   title: string;
@@ -38,10 +39,25 @@ export interface TrainingVideo {
 }
 
 export interface CourseLesson {
+  id?: string;
+  slug?: string;
   title: string;
   duration: number;
   access: ContentAccess;
 }
+
+export interface MemberProfile {
+  name: string;
+  email: string;
+  status: MemberStatus;
+  membershipState: "active" | "suspended" | "expired" | "anonymous";
+  memberNumber: string | null;
+  azzurroRequestStatus: "not-requested" | "pending" | "approved" | "rejected";
+  favorites: string[];
+}
+export interface Partner { id: string; name: string; description: string; url: string; logo: string }
+export interface Benefit { id: string; title: string; partnerId: string; partnerName: string; description: string; conditions: string; validUntil: string }
+export interface Catalog { videos: TrainingVideo[]; courses: MiniCourse[]; partners: Partner[]; benefits: Benefit[] }
 
 export interface MiniCourse {
   id: string;

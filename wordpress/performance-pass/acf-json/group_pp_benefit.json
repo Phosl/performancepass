@@ -1,0 +1,93 @@
+{
+  "key": "group_pp_benefit",
+  "title": "Vantaggio",
+  "description": "",
+  "show_in_rest": 0,
+  "active": true,
+  "hide_on_screen": [],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "pp_benefit"
+      }
+    ]
+  ],
+  "fields": [
+    {
+      "key": "field_pp_partner",
+      "label": "Partner erogatore",
+      "name": "pp_partner",
+      "type": "post_object",
+      "instructions": "Partner che eroga il vantaggio.",
+      "required": 1,
+      "post_type": [
+        "pp_partner"
+      ],
+      "taxonomy": [],
+      "return_format": "id",
+      "allow_null": 0,
+      "multiple": 0
+    },
+    {
+      "key": "field_pp_benefit_description",
+      "label": "Descrizione del vantaggio",
+      "name": "pp_benefit_description",
+      "type": "textarea",
+      "instructions": "Testo descrittivo del vantaggio.",
+      "required": 0,
+      "default_value": "",
+      "new_lines": ""
+    },
+    {
+      "key": "field_pp_conditions",
+      "label": "Condizioni",
+      "name": "pp_conditions",
+      "type": "textarea",
+      "instructions": "Condizioni di utilizzo del vantaggio.",
+      "required": 0,
+      "default_value": "",
+      "new_lines": ""
+    },
+    {
+      "key": "field_pp_valid_until",
+      "label": "Valido fino al",
+      "name": "pp_valid_until",
+      "type": "date_picker",
+      "instructions": "Data di scadenza del vantaggio.",
+      "required": 0,
+      "return_format": "Y-m-d",
+      "display_format": "d/m/Y"
+    },
+    {
+      "key": "field_pp_benefit_code",
+      "label": "Codice vantaggio",
+      "name": "pp_benefit_code",
+      "type": "text",
+      "instructions": "Codice da presentare al partner.",
+      "required": 0,
+      "default_value": ""
+    },
+    {
+      "key": "field_pp_redemption_url",
+      "label": "URL di riscatto",
+      "name": "pp_redemption_url",
+      "type": "url",
+      "instructions": "Disponibile solo ai membri attivi. Non inserire URL di pagamento automatico.",
+      "required": 0,
+      "default_value": ""
+    },
+    {
+      "key": "field_pp_benefit_active",
+      "label": "Vantaggio attivo",
+      "name": "pp_benefit_active",
+      "type": "true_false",
+      "instructions": "Attiva o disattiva la pubblicazione del vantaggio.",
+      "required": 0,
+      "default_value": 0,
+      "ui": 1,
+      "message": ""
+    }
+  ]
+}

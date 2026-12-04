@@ -1,5 +1,6 @@
 "use client";
 
+import { useMember } from "@/context/MemberContext";
 import { usePathname } from "next/navigation";
 import { Gift, House, IdentificationCard, Play, Storefront } from "@phosphor-icons/react";
 import { BrandLockup } from "@/components/brand/BrandLockup";
@@ -22,6 +23,7 @@ function matchesPath(pathname: string, paths: readonly string[]) {
 
 export function AppHeader() {
   const pathname = usePathname();
+  const { authenticated } = useMember();
   const joinIsActive = matchesPath(pathname, ["/iscriviti"]);
 
   return (
@@ -47,20 +49,20 @@ export function AppHeader() {
               );
             })}
             <TransitionLink
-              href="/iscriviti"
+              href={authenticated ? "/il-mio-pass" : "/iscriviti"}
               className={`${styles.joinAction} ${joinIsActive ? styles.joinActive : ""}`}
               aria-current={joinIsActive ? "page" : undefined}
             >
-              Iscriviti
+              {authenticated ? "Il mio Pass" : "Iscriviti"}
             </TransitionLink>
           </nav>
 
           <TransitionLink
-            href="/iscriviti"
+            href={authenticated ? "/il-mio-pass" : "/iscriviti"}
             className={`${styles.mobileJoin} ${joinIsActive ? styles.joinActive : ""}`}
             aria-current={joinIsActive ? "page" : undefined}
           >
-            Iscriviti
+            {authenticated ? "Il mio Pass" : "Iscriviti"}
           </TransitionLink>
         </div>
       </header>

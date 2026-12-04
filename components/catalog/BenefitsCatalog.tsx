@@ -1,65 +1,33 @@
 "use client";
-
-import { Gift, Info, Ticket, Trophy } from "@phosphor-icons/react";
+import { useState } from "react";
+import { Info } from "@phosphor-icons/react";
 import { useMember } from "@/context/MemberContext";
+import { useCatalog } from "@/context/CatalogContext";
+import { passRequest } from "@/lib/pass-client";
+import type { Benefit } from "@/lib/types";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { PartnerDirectory } from "./PartnerDirectory";
 import styles from "./catalog.module.scss";
-
-const benefitAreas = [
-  {
-    title: "Esperienze e appuntamenti",
-    description: "Accessi e occasioni legate al mondo dell’atletica potranno essere presentati qui dopo l’approvazione.",
-    icon: Trophy,
-  },
-  {
-    title: "Servizi per i membri",
-    description: "Eventuali servizi dedicati saranno pubblicati con condizioni, durata e disponibilità verificabili.",
-    icon: Ticket,
-  },
-  {
-    title: "Opportunità selezionate",
-    description: "Ogni proposta mostrerà il soggetto responsabile e i termini reali, senza codici dimostrativi.",
-    icon: Gift,
-  },
-] as const;
-
+function BenefitCard({ benefit }: { benefit: Benefit }) {
+  const { isMember, profile } = useMember();
+  const [result, setResult] = useState<{ code: string; url: string; owner: string } | null>(null);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  async function redeem() {
+    setBusy(true); setError("");
+    try { const data = await passRequest<{ code: string; url: string }>(`benefits/${benefit.id}/redeem`); setResult({ ...data, owner: profile.email }); }
+    catch (e) { setResult(null); setError(e instanceof Error ? e.message : "Vantaggio non disponibile."); }
+    finally { setBusy(false); }
+  }
+  return <article className={styles.opportunityCard}><span className={styles.statusChip}>{benefit.partnerName}</span><h3>{benefit.title}</h3><p>{benefit.description}</p><p>{benefit.conditions}</p>{benefit.validUntil && <small>Valido fino al {benefit.validUntil.replace(/^(\d{4})-?(\d{2})-?(\d{2})$/, "$3/$2/$1")}</small>}
+    {isMember ? result && result.owner === profile.email ? <div role="status">{result.code && <p>Il tuo codice: <strong>{result.code}</strong></p>}{result.url && <a href={result.url} target="_blank" rel="noopener noreferrer">Vai al vantaggio</a>}{!result.code && !result.url && <p>Consulta le condizioni per utilizzare il vantaggio.</p>}</div> : <button className={styles.redeemButton} disabled={busy} onClick={() => void redeem()}>{busy ? "Caricamento…" : "Mostra il vantaggio"}</button> : <ButtonLink href="/accedi" variant="ghost">Accedi per utilizzare il vantaggio</ButtonLink>}
+    {error && <p role="alert">{error}</p>}
+  </article>;
+}
 export function BenefitsCatalog() {
   const { profile, isMember } = useMember();
-
-  return (
-    <>
-      <div className="shell" id="vantaggi-membri">
-        <div className={styles.memberBanner}>
-          <span><Info size={22} weight="fill" aria-hidden="true" /></span>
-          <div>
-            <small>STATO DEL PASS</small>
-            <strong>{isMember ? `Membro demo · ${profile.memberNumber}` : "Pass non ancora attivato"}</strong>
-            <p>Questa demo non pubblica offerte, codici o percentuali non approvati.</p>
-          </div>
-          <ButtonLink href={isMember ? "/il-mio-pass" : "/iscriviti"} variant="secondary">
-            {isMember ? "Apri Il mio Pass" : "Entra nel club"}
-          </ButtonLink>
-        </div>
-
-        <div className={styles.opportunityIntro}>
-          <p>Vantaggi in preparazione</p>
-          <h2>Uno spazio pronto per opportunità reali.</h2>
-          <span>Le aree qui sotto descrivono la struttura prevista, non offerte già disponibili.</span>
-        </div>
-
-        <div className={styles.opportunityGrid}>
-          {benefitAreas.map(({ title, description, icon: Icon }) => (
-            <article key={title} className={styles.opportunityCard}>
-              <Icon size={24} aria-hidden="true" />
-              <span className={styles.statusChip}>In valutazione</span>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-      <PartnerDirectory />
-    </>
-  );
+  const { benefits } = useCatalog();
+  return <><div className="shell" id="vantaggi-membri"><div className={styles.memberBanner}><Info size={22} aria-hidden="true" /><div><small>STATO DEL PASS</small><strong>{isMember ? `Membro · ${profile.memberNumber}` : "Accedi con il tuo Pass"}</strong><p>Scopri le opportunità. Codici e accessi sono riservati ai membri attivi.</p></div><ButtonLink href={isMember ? "/il-mio-pass" : "/accedi"} variant="secondary">{isMember ? "Il mio Pass" : "Accedi"}</ButtonLink></div>
+    {benefits.length ? <div className={styles.opportunityGrid}>{benefits.map((b) => <BenefitCard key={b.id} benefit={b} />)}</div> : <div className={styles.opportunityIntro}><p>Vantaggi in preparazione</p><h2>Le prossime opportunità, qui.</h2><span>Non ci sono ancora offerte attive. Pubblicheremo vantaggi e sconti quando partner e condizioni saranno confermati.</span></div>}
+  </div><PartnerDirectory /></>;
 }

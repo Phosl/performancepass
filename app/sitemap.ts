@@ -1,8 +1,11 @@
 import type { MetadataRoute } from "next";
-import { videos } from "@/lib/mock-data";
+import { loadCatalog } from "@/lib/wordpress";
 import { absoluteUrl } from "@/lib/seo";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const { videos } = await loadCatalog();
   const lastModified = new Date();
   const publicPages: MetadataRoute.Sitemap = [
     { url: absoluteUrl("/"), lastModified, changeFrequency: "weekly", priority: 1 },
