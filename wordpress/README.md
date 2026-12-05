@@ -14,6 +14,10 @@ Il frontend usa WordPress come unica fonte di contenuti e membri. Non usa più i
 
 ## Gestione editoriale
 
+In **Performance Pass → Home**, i testi sono suddivisi per sezione. La scheda **Card demo** consente di scegliere l’immagine dalla Libreria media. Usare **Salva home** per rendere le modifiche disponibili al prossimo caricamento del sito. La grafica identificativa della card personale e i dati del membro rimangono separati dalla fotografia dimostrativa.
+
+In **Video**, scegliere **Lezione** per pubblicare nella sezione Video-lezioni, anche senza collegarla a un corso. In **Webinar**, inserire titolo, riassunto e, se disponibili, data, relatore e pagina informativa pubblica. **Vantaggi** richiede un’offerta pubblicata e attiva, un partner pubblicato e una scadenza valida. Le bozze non compaiono sul sito.
+
 Aprire **Performance Pass → Panoramica** per accedere ai quattro cataloghi, ai membri e alle richieste Azzurro. La panoramica mostra pubblicati e bozze; gli elenchi video permettono di combinare tipo (video/lezione) e accesso (pubblico/membri). Nei vantaggi sono visibili partner, disponibilità e scadenza. La gestione utenti distingue Pass attivi, sospesi, scaduti ed email da verificare, con filtro separato sulle richieste Azzurro.
 
 Le istruzioni e la disposizione dei campi ACF sono adattate al momento del rendering: chiavi, valori e gruppi salvati rimangono modificabili dal pannello ACF. Nei corsi la selezione delle lezioni indica tipo e accesso accanto al titolo.
@@ -26,7 +30,7 @@ Le istruzioni e la disposizione dei campi ACF sono adattate al momento del rende
 | Vantaggi | Partner, descrizione, condizioni, scadenza, attivazione, codice e link riservati |
 | Utenti → Membro Performance Pass | Nome/email WordPress, numero automatico, stato attivo/sospeso, scadenza facoltativa, email verificata, richiesta Azzurro |
 
-I cinque gruppi ACF sono importati nel database e modificabili nell’editor ACF. Non rinominare i campi `pp_*` senza aggiornare il contratto API. Il plugin importa gli schemi una sola volta per preservare le successive modifiche editoriali. Le modifiche ai gruppi fatte nel pannello salvano il JSON nella copia installata del plugin: riportarlo nel sorgente prima di una futura distribuzione.
+I gruppi ACF sono importati nel database e modificabili nell’editor ACF. Non rinominare i campi `pp_*` senza aggiornare il contratto API. Il plugin importa gli schemi una sola volta per preservare le successive modifiche editoriali. Le modifiche ai gruppi fatte nel pannello salvano il JSON nella copia installata del plugin: riportarlo nel sorgente prima di una futura distribuzione.
 
 Sono stati importati i 12 video illustrativi e i 3 corsi della demo, con 12 lezioni collegate. Le lezioni non duplicano le 12 schede nel catalogo generale. La procedura di importazione usa un identificatore stabile e non sovrascrive i contenuti già presenti. Partner e vantaggi restano vuoti; nessuna convenzione è stata inventata.
 

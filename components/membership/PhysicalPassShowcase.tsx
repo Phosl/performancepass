@@ -4,13 +4,15 @@ import Image from "next/image";
 import { useRef, type PointerEvent } from "react";
 import { ArrowRight, Heart, IdentificationCard, ShieldCheck } from "@phosphor-icons/react";
 import gsap from "gsap";
+import type { HomeSettings } from "@/lib/types";
+import { EditorialTitle } from "@/components/home/EditorialTitle";
 import { useMember } from "@/context/MemberContext";
 import { BrandLockup } from "@/components/brand/BrandLockup";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { TransitionLink } from "@/components/transitions/TransitionLink";
 import styles from "./physicalPassShowcase.module.scss";
 
-export function PhysicalPassShowcase() {
+export function PhysicalPassShowcase({ copy }: { copy: HomeSettings["copy"] }) {
   const { profile, isMember } = useMember();
   const cardRef = useRef<HTMLDivElement>(null);
   const displayedNumber = profile.memberNumber ?? "PP-••••••";
@@ -32,16 +34,16 @@ export function PhysicalPassShowcase() {
     <section id="pass-preview" className={styles.section} aria-labelledby="pass-preview-title">
       <div className={`shell ${styles.layout}`}>
         <div className={styles.copy}>
-          <span className={styles.eyebrow}><IdentificationCard size={16} weight="fill" aria-hidden="true" /> Il mio Pass</span>
-          <h2 id="pass-preview-title">La membership,<br /><span>in una sola card.</span></h2>
-          <p>Un punto di accesso per ritrovare stato del Pass, contenuti preferiti e richiesta Azzurro.</p>
+          <span className={styles.eyebrow}><IdentificationCard size={16} weight="fill" aria-hidden="true" /> {copy.pass_kicker}</span>
+          <h2 id="pass-preview-title"><EditorialTitle text={copy.pass_title} accent /></h2>
+          <p>{copy.pass_body}</p>
           <ul>
-            <li><ShieldCheck size={18} aria-hidden="true" /><span><strong>Numero membro personale</strong> collegato al tuo account</span></li>
-            <li><Heart size={18} aria-hidden="true" /><span><strong>Preferiti conservati</strong> anche quando cambi dispositivo</span></li>
+            <li><ShieldCheck size={18} aria-hidden="true" /><span><strong>{copy.pass_number}</strong> {copy.pass_number_detail}</span></li>
+            <li><Heart size={18} aria-hidden="true" /><span><strong>{copy.pass_favorites}</strong> {copy.pass_favorites_detail}</span></li>
           </ul>
           <div className={styles.actions}>
-            <ButtonLink href={isMember ? "/il-mio-pass" : "/iscriviti"} variant="secondary" arrow>{isMember ? "Apri Il mio Pass" : "Attiva il tuo Pass"}</ButtonLink>
-            <TransitionLink href="/contenuti">Esplora i contenuti <ArrowRight size={17} weight="bold" aria-hidden="true" /></TransitionLink>
+            <ButtonLink href={isMember ? "/il-mio-pass" : "/iscriviti"} variant="secondary" arrow>{isMember ? copy.pass_open : copy.pass_activate}</ButtonLink>
+            <TransitionLink href="/contenuti">{copy.pass_contents} <ArrowRight size={17} weight="bold" aria-hidden="true" /></TransitionLink>
           </div>
         </div>
 
@@ -62,7 +64,7 @@ export function PhysicalPassShowcase() {
               <span className={styles.cardStatus}>{isMember ? "MEMBRO" : profile.email ? "NON ATTIVO" : "ANTEPRIMA"}</span>
             </div>
           </div>
-          <span className={styles.cardCaption}>Card digitale Performance Pass by Atletica TV</span>
+          <span className={styles.cardCaption}>{copy.pass_caption}</span>
         </div>
       </div>
     </section>

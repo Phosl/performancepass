@@ -53,7 +53,7 @@ add_filter('submenu_file', function ($submenu, $parent) {
 function pp_admin_overview() {
     if (!current_user_can('edit_posts')) { return; }
     echo '<div class="wrap pp-admin"><div class="pp-heading"><div><p class="pp-eyebrow">ATLETICA TV</p><h1>Gestione Performance Pass</h1><p>Contenuti, vantaggi e community in un unico posto.</p></div><a class="button" href="' . esc_url(defined('PP_FRONTEND_URL') ? PP_FRONTEND_URL : home_url()) . '" target="_blank" rel="noopener">Apri il sito</a></div><div class="pp-grid">';
-    foreach (['pp_video' => ['Video e lezioni', 'I video del catalogo e le lezioni dei corsi.'], 'pp_course' => ['Corsi', 'Percorsi formativi e ordine delle lezioni.'], 'pp_partner' => ['Partner', 'Le realtà che partecipano alla community.'], 'pp_benefit' => ['Vantaggi', 'Offerte, condizioni e scadenze.']] as $type => $copy) {
+    foreach (['pp_video' => ['Video e lezioni', 'I video del catalogo e le lezioni dei corsi.'], 'pp_course' => ['Corsi', 'Percorsi formativi e ordine delle lezioni.'], 'pp_webinar' => ['Webinar', 'Date, relatori e pagine degli incontri.'], 'pp_partner' => ['Partner', 'Le realtà che partecipano alla community.'], 'pp_benefit' => ['Vantaggi', 'Offerte, condizioni e scadenze.']] as $type => $copy) {
         $counts = wp_count_posts($type, 'readable');
         echo '<section class="pp-card"><h2>' . esc_html($copy[0]) . '</h2><p class="pp-count">' . (int) $counts->publish . '<span> pubblicati</span></p><p>' . esc_html($copy[1]) . '</p><p>' . (int) $counts->draft . ' bozze</p><div class="pp-actions"><a class="button" href="' . esc_url(admin_url('edit.php?post_type=' . $type)) . '">Gestisci</a><a href="' . esc_url(admin_url('post-new.php?post_type=' . $type)) . '">Aggiungi</a></div></section>';
     }
@@ -94,8 +94,8 @@ foreach (['pp_video', 'pp_course', 'pp_partner', 'pp_benefit'] as $type) {
         if ($column === 'pp_until') { echo esc_html(pp_admin_date((string) pp_meta($id, 'pp_valid_until'))); }
         if ($column === 'pp_availability') {
             $partner = get_post((int) pp_meta($id, 'pp_partner'));
-            $published = get_post_status($id) === 'publish';
-            $ready = $published && pp_benefit_available($id) && $partner && $partner->post_type === 'pp_partner' && $partner->post_status === 'publish';
+            $published = get_post_status($id) === 'publish' && get_post_field('post_password', $id) === '';
+            $ready = $published && pp_benefit_available($id) && $partner && $partner->post_type === 'pp_partner' && $partner->post_status === 'publish' && $partner->post_password === '';
             $label = !$published ? 'Da pubblicare' : (!pp_meta($id, 'pp_benefit_active', false) ? 'Disattivato' : (!pp_benefit_available($id) ? 'Scaduto' : ($ready ? 'Disponibile' : 'Partner da pubblicare')));
             echo pp_admin_badge($label, $ready);
         }

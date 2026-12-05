@@ -1,4 +1,5 @@
 import { MemberPassView } from "@/components/member/MemberPassView";
+import { loadCatalog } from "@/lib/wordpress";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
@@ -8,6 +9,7 @@ export const metadata = createPageMetadata({
   index: false,
 });
 
-export default function MyPassPage() {
-  return <MemberPassView />;
+export default async function MyPassPage() {
+  const { videos, home } = await loadCatalog();
+  return <MemberPassView videos={videos} copy={home.copy} />;
 }

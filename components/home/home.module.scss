@@ -114,3 +114,7 @@
   .howSection { padding-bottom: 4rem; }
 }
 @media (prefers-reduced-motion: reduce) { .doorCard:hover { transform: none; } }
+
+.catalogLinks, .offersList { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-top: 1.2rem; }
+.offersList { list-style: none; padding: 0; }
+.catalogLinks a, .offersList a { text-decoration: underline; text-underline-offset: .22em; }

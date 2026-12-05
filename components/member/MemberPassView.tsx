@@ -2,14 +2,13 @@
 import { useState, type FormEvent } from "react";
 import { Heart, IdentificationCard, Info, ShieldCheck, SignOut } from "@phosphor-icons/react";
 import { useMember } from "@/context/MemberContext";
-import { useCatalog } from "@/context/CatalogContext";
+import type { TrainingVideo, HomeSettings } from "@/lib/types";
 import { PhysicalPassShowcase } from "@/components/membership/PhysicalPassShowcase";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { TransitionLink } from "@/components/transitions/TransitionLink";
 import styles from "./member.module.scss";
-export function MemberPassView() {
+export function MemberPassView({ videos, copy }: { videos: TrainingVideo[]; copy: HomeSettings["copy"] }) {
   const { profile, hydrated, isMember, authenticated, error: sessionError, refresh, requestAzzurroVerification, updateName, logout } = useMember();
-  const { videos } = useCatalog();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -30,7 +29,7 @@ export function MemberPassView() {
     {(sessionError || error) && <div className="shell"><p role="alert" className={styles.error}>{sessionError || error}</p>{sessionError && <button onClick={() => void refresh()}>Riprova il collegamento</button>}</div>}
     {!authenticated && <div className={`shell ${styles.visitorBanner}`}><IdentificationCard size={28} aria-hidden="true" /><div><strong>Accedi al tuo Pass</strong><p>Conferma l’email per ritrovare card e preferiti.</p></div><ButtonLink href="/accedi" variant="secondary">Accedi</ButtonLink><ButtonLink href="/iscriviti" variant="ghost">Iscriviti</ButtonLink></div>}
     {authenticated && !isMember && <div className={`shell ${styles.visitorBanner}`} role="status">Il tuo Pass è {profile.membershipState === "suspended" ? "sospeso" : "scaduto"}. I contenuti riservati non sono disponibili: contatta la redazione.</div>}
-    <PhysicalPassShowcase />
+    <PhysicalPassShowcase copy={copy} />
     {authenticated && <section className={styles.memberPanels} aria-label="Dettagli del Pass">
       <div className={`shell ${styles.panelGrid}`}>
         <article className={styles.statusPanel}><span className={styles.panelIcon}><ShieldCheck size={23} aria-hidden="true" /></span><p className={styles.panelEyebrow}>STATO MEMBERSHIP</p><h2>{isMember ? "Pass attivo" : "Pass non attivo"}</h2>

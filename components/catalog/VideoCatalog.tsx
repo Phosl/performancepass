@@ -2,15 +2,14 @@
 
 import { useMemo, useState } from "react";
 import { FunnelSimple } from "@phosphor-icons/react";
-import { useCatalog } from "@/context/CatalogContext";
+import type { TrainingVideo } from "@/lib/types";
 import { disciplines, type ContentAccess, type Discipline } from "@/lib/types";
 import { VideoCard } from "@/components/cards/VideoCard";
 import styles from "./catalog.module.scss";
 
 type AccessFilter = "tutti" | ContentAccess;
 
-export function VideoCatalog() {
-  const { videos } = useCatalog();
+export function VideoCatalog({ videos }: { videos: TrainingVideo[] }) {
   const [discipline, setDiscipline] = useState<"Tutte" | Discipline>("Tutte");
   const [access, setAccess] = useState<AccessFilter>("tutti");
   const filtered = useMemo(() => videos.filter((video) => video.kind !== "lesson" && (discipline === "Tutte" || video.disciplines.includes(discipline)) && (access === "tutti" || video.access === access)), [videos, discipline, access]);

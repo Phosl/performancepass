@@ -1,4 +1,5 @@
 import { BenefitsCatalog } from "@/components/catalog/BenefitsCatalog";
+import { loadCatalog } from "@/lib/wordpress";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
@@ -8,11 +9,12 @@ export const metadata = createPageMetadata({
   keywords: ["sconti atleti", "negozi atletica", "scarpe chiodate", "partner sportivi", "recovery atleti"],
 });
 
-export default function BenefitsPage() {
+export default async function BenefitsPage() {
+  const { benefits, partners } = await loadCatalog();
   return (
     <>
-      <header className="shell pageTop"><h1>Vantaggi, quando<br />sono davvero pronti.</h1><p>Questa area ospiterà opportunità dedicate ai membri. Nessun nome, codice o condizione viene mostrato prima dell’approvazione.</p></header>
-      <BenefitsCatalog />
+      <header className="shell pageTop"><h1>I vantaggi<br />del tuo Pass.</h1><p>Scopri le convenzioni dei partner. Per ogni vantaggio trovi le condizioni e la scadenza.</p></header>
+      <BenefitsCatalog benefits={benefits} partners={partners} />
     </>
   );
 }

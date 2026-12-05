@@ -1,6 +1,5 @@
-import { loadCatalog } from "@/lib/wordpress";
 import type { Metadata, Viewport } from "next";
-import { AppProviders } from "@/components/providers/AppProviders";
+import { MemberProvider } from "@/context/MemberContext";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageTransitionProvider } from "@/components/transitions/PageTransitionProvider";
@@ -54,7 +53,6 @@ export const viewport: Viewport = { themeColor: "#07090d", colorScheme: "light" 
 export const dynamic = "force-dynamic";
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const catalog = await loadCatalog();
   const structuredData = [
     {
       "@context": "https://schema.org",
@@ -85,12 +83,12 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <html lang="it">
       <body>
         <JsonLd data={structuredData} />
-        <AppProviders catalog={catalog}>
+        <MemberProvider>
           <PageTransitionProvider persistent={<AppHeader />}>
             <main id="main-content" tabIndex={-1}>{children}</main>
             <SiteFooter />
           </PageTransitionProvider>
-        </AppProviders>
+        </MemberProvider>
       </body>
     </html>
   );

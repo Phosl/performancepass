@@ -32,6 +32,8 @@ interface PageMetadataOptions {
   absoluteTitle?: boolean;
   image?: string;
   imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   index?: boolean;
   keywords?: string[];
 }
@@ -43,6 +45,8 @@ export function createPageMetadata({
   absoluteTitle = false,
   image = siteConfig.socialImage,
   imageAlt = siteConfig.socialImageAlt,
+  imageWidth = 1448,
+  imageHeight = 1086,
   index = true,
   keywords,
 }: PageMetadataOptions): Metadata {
@@ -69,7 +73,7 @@ export function createPageMetadata({
       siteName: siteConfig.name,
       title: socialTitle,
       description,
-      images: [{ url: image, width: 1448, height: 1086, alt: imageAlt }],
+      images: [{ url: image, width: imageWidth, height: imageHeight, alt: imageAlt }],
     },
     twitter: {
       card: "summary_large_image",

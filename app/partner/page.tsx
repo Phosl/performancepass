@@ -1,4 +1,5 @@
 import { PartnerDirectory } from "@/components/catalog/PartnerDirectory";
+import { loadCatalog } from "@/lib/wordpress";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
@@ -8,14 +9,15 @@ export const metadata = createPageMetadata({
   keywords: ["partner Performance Pass", "vantaggi membri", "negozi atletica", "Atletica TV"],
 });
 
-export default function PartnerPage() {
+export default async function PartnerPage() {
+  const { partners } = await loadCatalog();
   return (
     <>
       <header className="shell pageTop">
-        <h1>Una rete da costruire<br />con informazioni reali.</h1>
-        <p>Qui compariranno soltanto partner approvati, insieme a condizioni e riferimenti verificabili. Al momento la directory è volutamente vuota.</p>
+        <h1>I partner di<br />Performance Pass.</h1>
+        <p>Le realtà che partecipano alla community di Atletica TV.</p>
       </header>
-      <PartnerDirectory />
+      <PartnerDirectory partners={partners} />
     </>
   );
 }

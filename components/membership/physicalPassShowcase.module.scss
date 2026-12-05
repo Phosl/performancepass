@@ -4,7 +4,7 @@
 .copy { position: relative; z-index: 2; }
 .eyebrow { display: inline-flex; align-items: center; gap: .45rem; color: var(--accent); font-size: .66rem; font-weight: 820; letter-spacing: .11em; text-transform: uppercase; }
 .copy h2 { margin-top: 1rem; font-family: var(--font-display), sans-serif; font-size: clamp(2.8rem, 5vw, 5.1rem); line-height: .91; letter-spacing: -.075em; }
-.copy h2 span { color: #9d9d96; }
+.copy h2 em { font-style: normal; color: #9d9d96; }
 .copy > p { max-width: 480px; margin-top: 1.4rem; color: #a9a9a2; font-size: .94rem; line-height: 1.65; }
 .copy ul { list-style: none; display: grid; gap: .75rem; margin-top: 1.6rem; }
 .copy li { display: flex; align-items: center; gap: .7rem; color: #a9a9a2; font-size: .72rem; }

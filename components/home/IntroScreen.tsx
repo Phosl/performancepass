@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { BrandLockup } from "@/components/brand/BrandLockup";
 import styles from "./IntroScreen.module.scss";
 
-export function IntroScreen() {
+export function IntroScreen({ taglineText }: { taglineText: string }) {
   const root = useRef<HTMLDivElement>(null);
   const brand = useRef<HTMLDivElement>(null);
   const tagline = useRef<HTMLParagraphElement>(null);
@@ -34,7 +34,7 @@ export function IntroScreen() {
       <div ref={brand} className={styles.introBrand}>
         <BrandLockup className={styles.lockup} />
       </div>
-      <p ref={tagline}>Membership. Contenuti. Vantaggi.</p>
+      <p ref={tagline}>{taglineText}</p>
     </div>
   );
 }

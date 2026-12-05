@@ -1,6 +1,7 @@
 import { CoursesCatalog } from "@/components/catalog/CoursesCatalog";
 import { VideoCatalog } from "@/components/catalog/VideoCatalog";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { loadCatalog } from "@/lib/wordpress";
 import { TransitionLink } from "@/components/transitions/TransitionLink";
 import { createPageMetadata } from "@/lib/seo";
 import styles from "./content-page.module.scss";
@@ -12,7 +13,9 @@ export const metadata = createPageMetadata({
   keywords: ["contenuti Atletica TV", "video atletica", "corsi atletica", "formazione sportiva", "Performance Pass"],
 });
 
-export default function ContentPage() {
+export default async function ContentPage() {
+  const { videos, webinars } = await loadCatalog();
+  const lessons = videos.filter((video) => video.kind === "lesson");
   return (
     <>
       <header className="shell pageTop">
@@ -37,7 +40,7 @@ export default function ContentPage() {
             linkLabel="Tutti i video"
           />
         </div>
-        <VideoCatalog />
+        <VideoCatalog videos={videos} />
       </section>
 
       <section id="corsi" className={`${styles.courseSection} section`} aria-label="Corsi Performance Pass">
@@ -53,16 +56,34 @@ export default function ContentPage() {
         <CoursesCatalog />
       </section>
 
-      <section className={`${styles.upcomingSection} section`} aria-labelledby="upcoming-title">
-        <div className="shell">
-          <div className={styles.upcomingHeading}><p>PROSSIMI FORMATI</p><h2 id="upcoming-title">Spazi pronti, palinsesto da approvare.</h2></div>
-          <div className={styles.upcomingGrid}>
-            <article id="video-lezioni"><span>VIDEO-LEZIONI</span><h3>Catalogo in preparazione</h3><p>Le video-lezioni compariranno quando materiali e accessi saranno confermati.</p></article>
-            <article id="webinar"><span>WEBINAR</span><h3>Nessun appuntamento pubblicato</h3><p>Non mostriamo date, relatori o disponibilità finché il calendario non è approvato.</p></article>
-          </div>
-          <p className={styles.upcomingNote}>Questi stati vuoti non rappresentano contenuti già inclusi nella membership.</p>
-          <TransitionLink href="/il-mio-pass" className={styles.passLink}>Ritrova i preferiti ne Il mio Pass</TransitionLink>
-        </div>
+      <section id="video-lezioni" className={`shell section ${styles.editorialSection}`} aria-labelledby="lessons-title">
+        <h2 id="lessons-title">Video-lezioni</h2>
+        {lessons.length ? (
+          <ul className={styles.entries}>
+            {lessons.map((lesson) => (
+              <li key={lesson.id}>
+                <TransitionLink href={`/video/${lesson.slug}`}>{lesson.title}</TransitionLink>
+                <small>{lesson.duration} min · {lesson.access === "preview" ? "Anteprima pubblica" : "Riservata ai membri"}</small>
+              </li>
+            ))}
+          </ul>
+        ) : <p>Nessuna lezione pubblicata al momento.</p>}
+      </section>
+      <section id="webinar" className={`shell section ${styles.editorialSection}`} aria-labelledby="webinar-title">
+        <h2 id="webinar-title">Webinar</h2>
+        {webinars.length ? (
+          <ul className={styles.entries}>
+            {webinars.map((webinar) => (
+              <li key={webinar.id}>
+                <h3>{webinar.title}</h3>
+                {webinar.startsAt && <time dateTime={webinar.startsAt}>{webinar.dateLabel}</time>}
+                {webinar.speaker && <p>{webinar.speaker}</p>}
+                {webinar.description && <p>{webinar.description}</p>}
+                {webinar.url && <a href={webinar.url}>Informazioni e iscrizione</a>}
+              </li>
+            ))}
+          </ul>
+        ) : <p>Nessun webinar pubblicato al momento.</p>}
       </section>
     </>
   );

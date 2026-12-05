@@ -1,7 +1,7 @@
 <?php
 defined('ABSPATH') || exit;
 function pp_register_content() {
-    foreach (['pp_video' => ['Video', 'Video', 'video-alt3'], 'pp_course' => ['Corsi', 'Corso', 'welcome-learn-more'], 'pp_partner' => ['Partner', 'Partner', 'store'], 'pp_benefit' => ['Vantaggi', 'Vantaggio', 'tickets-alt']] as $type => $labels) {
+    foreach (['pp_video' => ['Video', 'Video', 'video-alt3'], 'pp_webinar' => ['Webinar', 'Webinar', 'calendar-alt'], 'pp_course' => ['Corsi', 'Corso', 'welcome-learn-more'], 'pp_partner' => ['Partner', 'Partner', 'store'], 'pp_benefit' => ['Vantaggi', 'Vantaggio', 'tickets-alt']] as $type => $labels) {
         register_post_type($type, [
             'labels' => ['name' => $labels[0], 'singular_name' => $labels[1], 'add_new_item' => 'Aggiungi ' . strtolower($labels[1]), 'edit_item' => 'Modifica ' . strtolower($labels[1])],
             'public' => false, 'show_ui' => true, 'show_in_menu' => 'performance-pass', 'show_in_rest' => false,
@@ -34,7 +34,7 @@ function pp_video_data($post) {
         'accent' => pp_meta($id, 'pp_accent', 'blue'),
     ];
 }
-function pp_published($type) { return get_posts(['post_type' => $type, 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'menu_order ID', 'order' => 'ASC']); }
+function pp_published($type) { return get_posts(['post_type' => $type, 'post_status' => 'publish', 'has_password' => false, 'numberposts' => -1, 'orderby' => 'menu_order ID', 'order' => 'ASC']); }
 function pp_benefit_available($id) {
     $until = (string) pp_meta($id, 'pp_valid_until');
     $today = wp_date('Ymd');
@@ -48,7 +48,7 @@ function pp_catalog() {
         $lessons = [];
         foreach ((array) pp_meta($post->ID, 'pp_course_lessons', []) as $id) {
             $video = get_post((int) $id);
-            if ($video && $video->post_type === 'pp_video' && $video->post_status === 'publish') {
+            if ($video && $video->post_type === 'pp_video' && $video->post_status === 'publish' && $video->post_password === '') {
                 $lessons[] = pp_video_data($video);
             }
         }
@@ -61,13 +61,13 @@ function pp_catalog() {
     $benefits = [];
     foreach (pp_published('pp_benefit') as $post) {
         $partner = get_post((int) pp_meta($post->ID, 'pp_partner'));
-        if (!pp_benefit_available($post->ID) || !$partner || $partner->post_type !== 'pp_partner' || $partner->post_status !== 'publish') { continue; }
+        if (!pp_benefit_available($post->ID) || !$partner || $partner->post_type !== 'pp_partner' || $partner->post_status !== 'publish' || $partner->post_password !== '') { continue; }
         $benefits[] = ['id' => (string) $post->ID, 'title' => get_the_title($post), 'partnerId' => (string) $partner->ID, 'partnerName' => get_the_title($partner), 'description' => (string) pp_meta($post->ID, 'pp_benefit_description'), 'conditions' => (string) pp_meta($post->ID, 'pp_conditions'), 'validUntil' => (string) pp_meta($post->ID, 'pp_valid_until')];
     }
-    return ['videos' => $videos, 'courses' => $courses, 'partners' => $partners, 'benefits' => $benefits];
+    return ['videos' => $videos, 'courses' => $courses, 'partners' => $partners, 'benefits' => $benefits, 'webinars' => pp_webinars(), 'home' => pp_home_data()];
 }
 function pp_content_detail($request) {
-    $posts = get_posts(['post_type' => 'pp_video', 'post_status' => 'publish', 'name' => $request['slug'], 'numberposts' => 1]);
+    $posts = get_posts(['post_type' => 'pp_video', 'post_status' => 'publish', 'has_password' => false, 'name' => $request['slug'], 'numberposts' => 1]);
     if (!$posts) { return pp_error('not_found', 'Contenuto non trovato.', 404); }
     $post = $posts[0];
     $public = pp_meta($post->ID, 'pp_access') === 'preview';
@@ -81,7 +81,7 @@ function pp_redeem_benefit($request) {
     if (!pp_member_active($user->ID)) { return pp_error('membership_required', 'È necessario un Pass attivo.', 403); }
     $post = get_post((int) $request['id']);
     $partner = $post ? get_post((int) pp_meta($post->ID, 'pp_partner')) : null;
-    if (!$post || $post->post_type !== 'pp_benefit' || $post->post_status !== 'publish' || !pp_benefit_available($post->ID) || !$partner || $partner->post_type !== 'pp_partner' || $partner->post_status !== 'publish') {
+    if (!$post || $post->post_type !== 'pp_benefit' || $post->post_status !== 'publish' || $post->post_password !== '' || !pp_benefit_available($post->ID) || !$partner || $partner->post_type !== 'pp_partner' || $partner->post_status !== 'publish' || $partner->post_password !== '') {
         return pp_error('not_found', 'Vantaggio non disponibile.', 404);
     }
     return ['code' => (string) pp_meta($post->ID, 'pp_benefit_code'), 'url' => esc_url_raw(pp_meta($post->ID, 'pp_redemption_url'))];

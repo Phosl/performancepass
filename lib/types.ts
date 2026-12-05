@@ -57,7 +57,20 @@ export interface MemberProfile {
 }
 export interface Partner { id: string; name: string; description: string; url: string; logo: string }
 export interface Benefit { id: string; title: string; partnerId: string; partnerName: string; description: string; conditions: string; validUntil: string }
-export interface Catalog { videos: TrainingVideo[]; courses: MiniCourse[]; partners: Partner[]; benefits: Benefit[] }
+export interface Webinar {
+  id: string;
+  title: string;
+  description: string;
+  startsAt: string;
+  dateLabel: string;
+  speaker: string;
+  url: string;
+}
+export interface HomeSettings {
+  copy: Record<string, string>;
+  card: { src: string; alt: string; width: number; height: number };
+}
+export interface Catalog { home: HomeSettings; webinars: Webinar[]; videos: TrainingVideo[]; courses: MiniCourse[]; partners: Partner[]; benefits: Benefit[] }
 
 export interface MiniCourse {
   id: string;

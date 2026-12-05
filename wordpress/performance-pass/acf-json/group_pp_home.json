@@ -1,0 +1,559 @@
+{
+  "key": "group_pp_home",
+  "title": "Home Performance Pass",
+  "active": true,
+  "show_in_rest": 0,
+  "location": [
+    [
+      {
+        "param": "options_page",
+        "operator": "==",
+        "value": "pp-home"
+      }
+    ]
+  ],
+  "fields": [
+    {
+      "key": "field_pp_home_tab_hero",
+      "label": "Apertura",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_pp_home_intro",
+      "name": "pp_home_intro",
+      "label": "Testo introduttivo",
+      "type": "text",
+      "default_value": "Membership. Contenuti. Vantaggi."
+    },
+    {
+      "key": "field_pp_home_hero_eyebrow",
+      "name": "pp_home_hero_eyebrow",
+      "label": "Occhiello",
+      "type": "text",
+      "default_value": "LA MEMBERSHIP DI ATLETICA TV"
+    },
+    {
+      "key": "field_pp_home_hero_title",
+      "name": "pp_home_hero_title",
+      "label": "Titolo (una riga per linea)",
+      "type": "textarea",
+      "default_value": "Performance\nin pista,\nvantaggi fuori",
+      "rows": 3,
+      "new_lines": ""
+    },
+    {
+      "key": "field_pp_home_hero_subtitle",
+      "name": "pp_home_hero_subtitle",
+      "label": "Sottotitolo",
+      "type": "text",
+      "default_value": "Per professionisti ed amatori"
+    },
+    {
+      "key": "field_pp_home_hero_lead",
+      "name": "pp_home_hero_lead",
+      "label": "Descrizione",
+      "type": "text",
+      "default_value": "Contenuti riservati e vantaggi esclusivi per la community di Atletica TV"
+    },
+    {
+      "key": "field_pp_home_hero_signup",
+      "name": "pp_home_hero_signup",
+      "label": "Pulsante di iscrizione",
+      "type": "text",
+      "default_value": "Diventa member"
+    },
+    {
+      "key": "field_pp_home_hero_discover",
+      "name": "pp_home_hero_discover",
+      "label": "Link al Pass",
+      "type": "text",
+      "default_value": "Scopri il Pass"
+    },
+    {
+      "key": "field_pp_home_hero_note",
+      "name": "pp_home_hero_note",
+      "label": "Nota iscrizione",
+      "type": "text",
+      "default_value": "Iscrizione con verifica email · nessun pagamento in questa fase"
+    },
+    {
+      "key": "field_pp_home_hero_bottom",
+      "name": "pp_home_hero_bottom",
+      "label": "Testo sotto la card",
+      "type": "text",
+      "default_value": "Una passione. Due modi per viverla."
+    },
+    {
+      "key": "field_pp_home_hero_explore",
+      "name": "pp_home_hero_explore",
+      "label": "Link alla membership",
+      "type": "text",
+      "default_value": "ESPLORA LA MEMBERSHIP"
+    },
+    {
+      "key": "field_pp_home_tab_card",
+      "label": "Card demo",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_pp_home_card_image",
+      "name": "pp_home_card_image",
+      "label": "Immagine della card demo",
+      "type": "image",
+      "required": 1,
+      "return_format": "id",
+      "preview_size": "medium",
+      "mime_types": "jpg,jpeg,png,webp",
+      "instructions": "Scegli una card orizzontale dalla Libreria media. Il testo alternativo si modifica nella scheda del file."
+    },
+    {
+      "key": "field_pp_home_card_kicker",
+      "name": "pp_home_card_kicker",
+      "label": "Testo sopra la card",
+      "type": "text",
+      "default_value": "IL TUO PASS. LA TUA COMMUNITY."
+    },
+    {
+      "key": "field_pp_home_card_edition",
+      "name": "pp_home_card_edition",
+      "label": "Edizione",
+      "type": "text",
+      "default_value": "01 / 26"
+    },
+    {
+      "key": "field_pp_home_card_label",
+      "name": "pp_home_card_label",
+      "label": "Didascalia",
+      "type": "text",
+      "default_value": "CARD DEMO"
+    },
+    {
+      "key": "field_pp_home_card_holder",
+      "name": "pp_home_card_holder",
+      "label": "Nome sulla demo",
+      "type": "text",
+      "default_value": "Alessandro Canale"
+    },
+    {
+      "key": "field_pp_home_card_badge",
+      "name": "pp_home_card_badge",
+      "label": "Qualifica",
+      "type": "text",
+      "default_value": "FOUNDING MEMBER"
+    },
+    {
+      "key": "field_pp_home_tab_membership",
+      "label": "Membership",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_pp_home_doors_eyebrow",
+      "name": "pp_home_doors_eyebrow",
+      "label": "Occhiello",
+      "type": "text",
+      "default_value": "DENTRO IL PASS"
+    },
+    {
+      "key": "field_pp_home_doors_title",
+      "name": "pp_home_doors_title",
+      "label": "Titolo",
+      "type": "textarea",
+      "default_value": "Più valore alla\ntua passione.",
+      "rows": 3,
+      "new_lines": ""
+    },
+    {
+      "key": "field_pp_home_doors_lead",
+      "name": "pp_home_doors_lead",
+      "label": "Descrizione",
+      "type": "textarea",
+      "default_value": "In pista condividiamo la stessa passione.\nFuori, nuove occasioni per coltivarla.",
+      "rows": 3,
+      "new_lines": ""
+    },
+    {
+      "key": "field_pp_home_content_kicker",
+      "name": "pp_home_content_kicker",
+      "label": "Etichetta contenuti",
+      "type": "text",
+      "default_value": "01 / IMPARA"
+    },
+    {
+      "key": "field_pp_home_benefit_kicker",
+      "name": "pp_home_benefit_kicker",
+      "label": "Etichetta vantaggi",
+      "type": "text",
+      "default_value": "02 / SCOPRI"
+    },
+    {
+      "key": "field_pp_home_content_body",
+      "name": "pp_home_content_body",
+      "label": "Descrizione contenuti",
+      "type": "textarea",
+      "default_value": "Video, corsi, video-lezioni e webinar per conoscere l’atletica più da vicino, dalla tecnica alla cultura sportiva.",
+      "rows": 3,
+      "new_lines": ""
+    },
+    {
+      "key": "field_pp_home_benefit_body",
+      "name": "pp_home_benefit_body",
+      "label": "Descrizione vantaggi",
+      "type": "textarea",
+      "default_value": "Uno spazio dedicato alle convenzioni e alle opportunità della community, con partner e condizioni sempre consultabili.",
+      "rows": 3,
+      "new_lines": ""
+    },
+    {
+      "key": "field_pp_home_content_cta",
+      "name": "pp_home_content_cta",
+      "label": "Link ai contenuti",
+      "type": "text",
+      "default_value": "Esplora i contenuti"
+    },
+    {
+      "key": "field_pp_home_benefit_cta",
+      "name": "pp_home_benefit_cta",
+      "label": "Link ai vantaggi",
+      "type": "text",
+      "default_value": "Scopri i vantaggi"
+    },
+    {
+      "key": "field_pp_home_content_title",
+      "name": "pp_home_content_title",
+      "label": "Titolo contenuti",
+      "type": "textarea",
+      "default_value": "Contenuti formativi\nriservati.",
+      "rows": 3,
+      "new_lines": ""
+    },
+    {
+      "key": "field_pp_home_benefit_title",
+      "name": "pp_home_benefit_title",
+      "label": "Titolo vantaggi",
+      "type": "textarea",
+      "default_value": "Vantaggi e sconti.\nSolo per i membri.",
+      "rows": 3,
+      "new_lines": ""
+    },
+    {
+      "key": "field_pp_home_doors_note",
+      "name": "pp_home_doors_note",
+      "label": "Nota sul catalogo",
+      "type": "textarea",
+      "default_value": "Le schede indicano quali contenuti sono pubblici e quali richiedono un Pass attivo.",
+      "rows": 3,
+      "new_lines": ""
+    },
+    {
+      "key": "field_pp_home_tab_catalog",
+      "label": "Formazione",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_pp_home_catalog_eyebrow",
+      "name": "pp_home_catalog_eyebrow",
+      "label": "Occhiello",
+      "type": "text",
+      "default_value": "CONTENUTI & FORMAZIONE"
+    },
+    {
+      "key": "field_pp_home_catalog_title",
+      "name": "pp_home_catalog_title",
+      "label": "Titolo",
+      "type": "textarea",
+      "default_value": "La passione incontra\nla conoscenza.",
+      "rows": 3,
+      "new_lines": ""
+    },
+    {
+      "key": "field_pp_home_catalog_cta",
+      "name": "pp_home_catalog_cta",
+      "label": "Link alla formazione",
+      "type": "text",
+      "default_value": "Tutti i contenuti"
+    },
+    {
+      "key": "field_pp_home_catalog_note",
+      "name": "pp_home_catalog_note",
+      "label": "Nota sulle anteprime",
+      "type": "text",
+      "default_value": "Ogni scheda indica l’accesso e la disponibilità del video."
+    },
+    {
+      "key": "field_pp_home_lessons_link",
+      "name": "pp_home_lessons_link",
+      "label": "Link alle lezioni",
+      "type": "text",
+      "default_value": "Video-lezioni"
+    },
+    {
+      "key": "field_pp_home_webinars_link",
+      "name": "pp_home_webinars_link",
+      "label": "Link ai webinar",
+      "type": "text",
+      "default_value": "Webinar"
+    },
+    {
+      "key": "field_pp_home_tab_pass",
+      "label": "Card personale",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_pp_home_pass_kicker",
+      "name": "pp_home_pass_kicker",
+      "label": "Occhiello",
+      "type": "text",
+      "default_value": "Il mio Pass"
+    },
+    {
+      "key": "field_pp_home_pass_body",
+      "name": "pp_home_pass_body",
+      "label": "Descrizione",
+      "type": "textarea",
+      "default_value": "Un punto di accesso per ritrovare stato del Pass, contenuti preferiti e richiesta Azzurro.",
+      "rows": 3,
+      "new_lines": ""
+    },
+    {
+      "key": "field_pp_home_pass_number",
+      "name": "pp_home_pass_number",
+      "label": "Prima caratteristica",
+      "type": "text",
+      "default_value": "Numero membro personale"
+    },
+    {
+      "key": "field_pp_home_pass_number_detail",
+      "name": "pp_home_pass_number_detail",
+      "label": "Dettaglio numero",
+      "type": "text",
+      "default_value": "collegato al tuo account"
+    },
+    {
+      "key": "field_pp_home_pass_favorites",
+      "name": "pp_home_pass_favorites",
+      "label": "Seconda caratteristica",
+      "type": "text",
+      "default_value": "Preferiti conservati"
+    },
+    {
+      "key": "field_pp_home_pass_favorites_detail",
+      "name": "pp_home_pass_favorites_detail",
+      "label": "Dettaglio preferiti",
+      "type": "text",
+      "default_value": "anche quando cambi dispositivo"
+    },
+    {
+      "key": "field_pp_home_pass_contents",
+      "name": "pp_home_pass_contents",
+      "label": "Link alla formazione",
+      "type": "text",
+      "default_value": "Esplora i contenuti"
+    },
+    {
+      "key": "field_pp_home_pass_caption",
+      "name": "pp_home_pass_caption",
+      "label": "Didascalia",
+      "type": "text",
+      "default_value": "Card digitale Performance Pass by Atletica TV"
+    },
+    {
+      "key": "field_pp_home_pass_title",
+      "name": "pp_home_pass_title",
+      "label": "Titolo",
+      "type": "textarea",
+      "default_value": "La membership,\nin una sola card.",
+      "rows": 3,
+      "new_lines": ""
+    },
+    {
+      "key": "field_pp_home_pass_open",
+      "name": "pp_home_pass_open",
+      "label": "Pulsante per i membri",
+      "type": "text",
+      "default_value": "Apri Il mio Pass"
+    },
+    {
+      "key": "field_pp_home_pass_activate",
+      "name": "pp_home_pass_activate",
+      "label": "Pulsante per i visitatori",
+      "type": "text",
+      "default_value": "Attiva il tuo Pass"
+    },
+    {
+      "key": "field_pp_home_tab_azzurro",
+      "label": "Azzurri",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_pp_home_azzurro_kicker",
+      "name": "pp_home_azzurro_kicker",
+      "label": "Occhiello",
+      "type": "text",
+      "default_value": "IL PERCORSO AZZURRI"
+    },
+    {
+      "key": "field_pp_home_azzurro_title",
+      "name": "pp_home_azzurro_title",
+      "label": "Titolo",
+      "type": "textarea",
+      "default_value": "Una passione\nche veste azzurro.",
+      "rows": 3,
+      "new_lines": ""
+    },
+    {
+      "key": "field_pp_home_azzurro_body",
+      "name": "pp_home_azzurro_body",
+      "label": "Descrizione",
+      "type": "textarea",
+      "default_value": "Fai parte del percorso Azzurri? Puoi segnalarlo durante l’attivazione del Pass. La richiesta resta in attesa di verifica della redazione e non attribuisce uno stato ufficiale.",
+      "rows": 3,
+      "new_lines": ""
+    },
+    {
+      "key": "field_pp_home_azzurro_cta",
+      "name": "pp_home_azzurro_cta",
+      "label": "Pulsante",
+      "type": "text",
+      "default_value": "Scopri la richiesta Azzurro"
+    },
+    {
+      "key": "field_pp_home_tab_partners",
+      "label": "Partner e vantaggi",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_pp_home_partner_kicker",
+      "name": "pp_home_partner_kicker",
+      "label": "Occhiello",
+      "type": "text",
+      "default_value": "IL MONDO DEI PARTNER"
+    },
+    {
+      "key": "field_pp_home_partner_title",
+      "name": "pp_home_partner_title",
+      "label": "Titolo",
+      "type": "text",
+      "default_value": "Nuove opportunità, stessa passione."
+    },
+    {
+      "key": "field_pp_home_partner_empty",
+      "name": "pp_home_partner_empty",
+      "label": "Testo senza offerte",
+      "type": "text",
+      "default_value": "Al momento non sono presenti offerte attive."
+    },
+    {
+      "key": "field_pp_home_partner_cta",
+      "name": "pp_home_partner_cta",
+      "label": "Link ai partner",
+      "type": "text",
+      "default_value": "Area partner"
+    },
+    {
+      "key": "field_pp_home_benefits_active",
+      "name": "pp_home_benefits_active",
+      "label": "Testo con offerte disponibili",
+      "type": "text",
+      "default_value": "Scopri le convenzioni disponibili per i membri del Pass."
+    },
+    {
+      "key": "field_pp_home_offers_cta",
+      "name": "pp_home_offers_cta",
+      "label": "Link con offerte disponibili",
+      "type": "text",
+      "default_value": "Tutti i vantaggi"
+    },
+    {
+      "key": "field_pp_home_tab_steps",
+      "label": "Come funziona",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_pp_home_steps_kicker",
+      "name": "pp_home_steps_kicker",
+      "label": "Occhiello",
+      "type": "text",
+      "default_value": "COME FUNZIONA"
+    },
+    {
+      "key": "field_pp_home_steps_title",
+      "name": "pp_home_steps_title",
+      "label": "Titolo",
+      "type": "textarea",
+      "default_value": "Il primo passo\nè farne parte.",
+      "rows": 3,
+      "new_lines": ""
+    },
+    {
+      "key": "field_pp_home_steps_note",
+      "name": "pp_home_steps_note",
+      "label": "Nota finale",
+      "type": "text",
+      "default_value": "Il Pass e i preferiti sono collegati al tuo account."
+    },
+    {
+      "key": "field_pp_home_step_1_title",
+      "name": "pp_home_step_1_title",
+      "label": "Passaggio 1 — titolo",
+      "type": "text",
+      "default_value": "Attiva il tuo Pass"
+    },
+    {
+      "key": "field_pp_home_step_1_body",
+      "name": "pp_home_step_1_body",
+      "label": "Passaggio 1 — descrizione",
+      "type": "textarea",
+      "default_value": "Inserisci nome ed email. Conferma il link ricevuto e accedi automaticamente alla tua area membri.",
+      "rows": 3,
+      "new_lines": ""
+    },
+    {
+      "key": "field_pp_home_step_2_title",
+      "name": "pp_home_step_2_title",
+      "label": "Passaggio 2 — titolo",
+      "type": "text",
+      "default_value": "Entra nei contenuti"
+    },
+    {
+      "key": "field_pp_home_step_2_body",
+      "name": "pp_home_step_2_body",
+      "label": "Passaggio 2 — descrizione",
+      "type": "textarea",
+      "default_value": "Esplora video, lezioni e percorsi formativi. Salva i preferiti per ritrovarli nel tuo Pass.",
+      "rows": 3,
+      "new_lines": ""
+    },
+    {
+      "key": "field_pp_home_step_3_title",
+      "name": "pp_home_step_3_title",
+      "label": "Passaggio 3 — titolo",
+      "type": "text",
+      "default_value": "Scopri i vantaggi"
+    },
+    {
+      "key": "field_pp_home_step_3_body",
+      "name": "pp_home_step_3_body",
+      "label": "Passaggio 3 — descrizione",
+      "type": "textarea",
+      "default_value": "Consulta le opportunità per i membri. Partner, sconti e condizioni compaiono quando sono confermati.",
+      "rows": 3,
+      "new_lines": ""
+    }
+  ]
+}

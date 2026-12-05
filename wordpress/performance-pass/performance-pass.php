@@ -2,10 +2,11 @@
 /**
  * Plugin Name: Performance Pass
  * Description: Contenuti ACF, membri WordPress e accesso tramite email per il frontend Performance Pass.
- * Version: 0.2.0
+ * Version: 0.3.0
  * Requires PHP: 7.4
  */
 defined('ABSPATH') || exit;
+require_once __DIR__ . '/editorial.php';
 require_once __DIR__ . '/content.php';
 require_once __DIR__ . '/membership.php';
 require_once __DIR__ . '/auth.php';
@@ -77,14 +78,15 @@ add_filter('rest_post_dispatch', function ($response, $server, $request) {
 }, 10, 3);
 
 add_action('acf/init', function () {
-    if (get_option('pp_fields_installed') || !function_exists('acf_import_field_group')) { return; }
+    if (get_option('pp_fields_version') === '3' || !function_exists('acf_import_field_group')) { return; }
     $files = glob(__DIR__ . '/acf-json/group_*.json');
-    if (count($files) !== 5) { return; }
+    if (count($files) < 7) { return; }
     foreach ($files as $file) {
         $group = json_decode(file_get_contents($file), true);
         if (!acf_get_field_group($group['key'])) { acf_import_field_group($group); }
     }
     update_option('pp_fields_installed', 1, false);
+    update_option('pp_fields_version', '3', false);
 });
 add_filter('acf/settings/save_json', function ($path) {
     return isset($_POST['acf_field_group']['key']) && strpos(sanitize_key($_POST['acf_field_group']['key']), 'group_pp_') === 0 ? __DIR__ . '/acf-json' : $path;

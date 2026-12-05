@@ -1,0 +1,40 @@
+{
+  "key": "group_pp_webinar",
+  "title": "Dettagli webinar",
+  "active": true,
+  "show_in_rest": 0,
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "pp_webinar"
+      }
+    ]
+  ],
+  "fields": [
+    {
+      "key": "field_pp_webinar_starts",
+      "name": "pp_webinar_starts",
+      "label": "Data e ora",
+      "type": "date_time_picker",
+      "instructions": "Orario locale del sito WordPress.",
+      "display_format": "d/m/Y H:i",
+      "return_format": "Y-m-d H:i:s"
+    },
+    {
+      "key": "field_pp_webinar_speaker",
+      "name": "pp_webinar_speaker",
+      "label": "Relatore",
+      "type": "text",
+      "instructions": ""
+    },
+    {
+      "key": "field_pp_webinar_url",
+      "name": "pp_webinar_url",
+      "label": "Pagina pubblica del webinar",
+      "type": "url",
+      "instructions": "Pagina informativa o di iscrizione visibile a tutti. Non inserire link privati di partecipazione."
+    }
+  ]
+}
